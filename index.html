@@ -4,17 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Astra 6.3 Blender Prompt Generator</title>
-  <meta name="description" content="Write an Astra 6.3 blender prompt for GPT-6.3 Astra. Choose a scene, style, and camera, then copy a Blender script brief. Unofficial. Does not run Blender.">
+  <meta name="description" content="Build a Blender prompt for GPT-6.3 Astra, with a result type and follow-up prompts for the next pass. Unofficial. Does not run Blender.">
   <meta name="robots" content="index,follow">
   <meta name="theme-color" content="#1c2822">
   <meta name="format-detection" content="telephone=no">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Astra 6.3 Blender Prompt Generator">
-  <meta property="og:description" content="Write an Astra 6.3 blender prompt for GPT-6.3 Astra. Choose a scene, style, and camera, then copy a Blender script brief. Unofficial. Does not run Blender.">
+  <meta property="og:description" content="Build a Blender prompt for GPT-6.3 Astra, with a result type and follow-up prompts for the next pass. Unofficial. Does not run Blender.">
   <meta property="og:locale" content="en_US">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Astra 6.3 Blender Prompt Generator">
-  <meta name="twitter:description" content="Write an Astra 6.3 blender prompt for GPT-6.3 Astra. Choose a scene, style, and camera, then copy a Blender script brief. Unofficial. Does not run Blender.">
+  <meta name="twitter:description" content="Build a Blender prompt for GPT-6.3 Astra, with a result type and follow-up prompts for the next pass. Unofficial. Does not run Blender.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/styles.css">
   <script type="application/ld+json">
@@ -27,14 +27,14 @@
     "inLanguage": "en",
     "isAccessibleForFree": true,
     "disambiguatingDescription": "Unofficial fan tool. Not affiliated with OpenAI.",
-    "description": "Write an Astra 6.3 blender prompt for GPT-6.3 Astra. Choose a scene, style, and camera, then copy a Blender script brief. Unofficial. Does not run Blender.",
+    "description": "Build a Blender prompt for GPT-6.3 Astra, with a result type and follow-up prompts for the next pass. Unofficial. Does not run Blender.",
     "offers": [
       {
         "@type": "Offer",
         "name": "Free uses",
         "price": "0",
         "priceCurrency": "USD",
-        "description": "Three free uses. A use is a newly generated prompt or the first copy of a ready-made example."
+        "description": "Three free generator uses. A use is a newly generated combination, or the first copy of that generated prompt. Example prompts and follow-up prompts are free to copy."
       },
       {
         "@type": "Offer",
@@ -56,7 +56,7 @@
         "name": "What does this page do?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "This page builds an English prompt from the scene, style, camera, and detail you pick. You copy it and paste it into GPT-6.3 Astra. Astra is the model that writes the Blender script. The sentences come from a template stored in this page. Nothing is sent to a server."
+          "text": "This page builds an English prompt from the scene, style, camera, detail, output goal, and connection you pick, plus anything you type in the idea and leave-out boxes. You copy it into GPT-6.3 Astra. Astra writes or drives the Blender work. The sentences come from templates stored in this page. Nothing is sent to a server when you press Generate. Under the prompt, the page also writes follow-up prompts for the next pass."
         }
       },
       {
@@ -64,7 +64,7 @@
         "name": "Does this site run Blender?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. It does not open Blender, render an image, or install anything. Generate only fills in the prompt. Blender runs later, on your own computer, if you use the steps written in the prompt."
+          "text": "No. It does not open Blender, render an image, or install anything. Generate only fills in the prompt. The connection choice changes the words in that prompt. It does not connect this website to Blender. Blender runs later, on your own computer, if you use the steps written in the prompt."
         }
       },
       {
@@ -72,7 +72,7 @@
         "name": "What is GPT-6.3 Astra?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "GPT-6.3 Astra is an OpenAI model. This site does not call OpenAI, and it does not ask for an API key. You paste the prompt into Astra yourself."
+          "text": "GPT-6.3 Astra is an OpenAI model. People use it in places such as Codex. This site does not call OpenAI, and it does not ask for an API key. You paste the prompt into Astra yourself."
         }
       },
       {
@@ -81,6 +81,22 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "No. This site is unofficial and is not affiliated with OpenAI. It is not affiliated with the Blender project either. The names are used so you know where the prompt is meant to be pasted."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What counts as a free use?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "You get 3 free generator uses in this browser. Generating a combination you have not generated before uses one. The prompt shown when the page loads is a preview and does not count until you generate it or copy it. The first copy of a generated prompt uses one if Generate has not already counted that prompt, and copying it again does not. Copying an example or a follow-up does not use one. After 3 uses, a monthly membership of $1 USD is required to generate another prompt. Opening checkout does not unlock the page. After you pay, come back, enter the email from the payment, and press Check membership."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I use the prompt with Blender?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Install Blender, open GPT-6.3 Astra (Codex is one place to do that), paste the generated prompt, look at the render or the open viewport, then paste a follow-up. A background script means Blender runs a Python file with no window. A live MCP connection means Astra edits a Blender window you already have open. This page does not install either one."
         }
       }
     ]
@@ -94,7 +110,9 @@
   <header class="site-header">
     <div class="wrap">
       <nav class="nav" aria-label="On this page">
+        <a href="#how-to">How to use</a>
         <a href="#generator">Generator</a>
+        <a href="#follow-ups">Follow-ups</a>
         <a href="#examples">Examples</a>
         <a href="#threejs">Three.js</a>
         <a href="#faq">Questions</a>
@@ -102,11 +120,12 @@
       <p class="eyebrow">Unofficial fan tool</p>
       <h1>Astra 6.3 Blender Prompt Generator</h1>
       <span class="rule" aria-hidden="true"></span>
-      <p class="lede">Write an Astra 6.3 blender prompt and paste it into GPT-6.3 Astra. It asks for one Blender Python script, a background render, and another pass after Astra looks at the preview.</p>
+      <p class="lede">Build a Blender prompt for GPT-6.3 Astra, then copy a follow-up for the next pass. The output goal and the connection change the steps in the prompt. This page does not run Blender.</p>
       <ol class="steps">
-        <li>Choose a scene and a look</li>
+        <li>Choose a scene and what you want back</li>
         <li>Press Generate</li>
-        <li>Copy the prompt into GPT-6.3 Astra</li>
+        <li>Paste the prompt into GPT-6.3 Astra</li>
+        <li>Send a follow-up after you see the result</li>
       </ol>
     </div>
   </header>
@@ -114,16 +133,61 @@
   <main>
     <div class="wrap">
       <noscript>
-        <p class="noscript">JavaScript is off, so Generate cannot run and the 3-use limit cannot be applied. The example prompts further down are still in the page, and you can select and copy them by hand.</p>
+        <p class="noscript">JavaScript is off, so Generate cannot run and the follow-ups under the generator stay empty. The example prompts further down are still in the page, each with a follow-up, and you can select and copy them by hand.</p>
       </noscript>
+
+      <section class="section" id="how-to" aria-labelledby="how-to-heading">
+        <h2 id="how-to-heading">How to use a prompt</h2>
+        <p class="intro">Five steps, for someone who has not done this before. This page only writes the words. Blender and GPT-6.3 Astra stay on your computer.</p>
+        <ol class="howto">
+          <li>
+            <h3>Install Blender</h3>
+            <p>Download Blender from blender.org and install it. Open it if Astra will work in a live session. You can leave it closed if Astra will only run a background script. This page never starts Blender for you.</p>
+          </li>
+          <li>
+            <h3>Open GPT-6.3 Astra</h3>
+            <p>Use Astra where you already have it. Codex is one common place to paste these prompts. This site does not sign you in, and it does not ask for an API key.</p>
+          </li>
+          <li>
+            <h3>Paste the generated prompt</h3>
+            <p>Press Generate, copy the prompt, and paste it as your message. Read the Output and Connection lines at the top so you know what you asked for.</p>
+          </li>
+          <li>
+            <h3>Look at the result</h3>
+            <p>Open the preview image, or look at the Blender window if Astra is editing a live session. Check the subject, the light, and the camera before you ask for more.</p>
+          </li>
+          <li>
+            <h3>Send a follow-up</h3>
+            <p>Copy one follow-up from this page and send it in the same conversation. Fix the picture, or the light, before you ask for a camera move.</p>
+          </li>
+        </ol>
+
+        <div class="setups">
+          <h3>Two ways Astra can drive Blender</h3>
+          <p>Pick one in the generator. The prompt's steps change to match. This page does not install either setup.</p>
+          <div class="setup-grid">
+            <article class="setup-card">
+              <h4>Background script</h4>
+              <p>Astra writes one Python file that uses Blender's <code>bpy</code>. Blender runs that file with no window. A typical command is:</p>
+              <code class="command">blender --background --python scene.py</code>
+              <p>Blender's manual also documents the short flags <code>-b</code> and <code>-P</code>. The script should save a preview image, and the next prompt should be based on that image. A normal Python program cannot do this job. The script has to run inside Blender. On a Mac, if <code>blender</code> is not on your PATH, the program is often <code>/Applications/<wbr>Blender.app/<wbr>Contents/<wbr>MacOS/<wbr>Blender</code>.</p>
+            </article>
+            <article class="setup-card">
+              <h4>Live MCP</h4>
+              <p>Keep Blender open. An MCP add-on in Blender connects to the app where Astra is running, such as Codex. Astra then edits that open scene and can look at it while it works.</p>
+              <p>More than one Blender MCP add-on exists, and the install steps are not the same. Turning an add-on on is only half of the setup: the app Astra runs in also has to start that server. Use the current guide for the add-on you chose. If you want Astra to stay in the open file, pick Live MCP here so the prompt does not lead with a background command.</p>
+            </article>
+          </div>
+        </div>
+      </section>
 
       <section class="section" id="generator" aria-labelledby="generator-heading">
         <h2 id="generator-heading">Shape your GPT-6.3 Astra 3D prompt</h2>
-        <p class="intro">Choose a scene type, a visual style, a camera, and a level of detail. Add your own idea if you have one. Generate fills the prompt on this page. It does not contact a server, and it does not need an API key. The first 3 uses are free. After that, a monthly membership is $1 USD per month.</p>
+        <p class="intro">Choose a scene, a look, a camera, how much detail you want, and what you want back. Add an idea, or a list of things to leave out, if you have them. Generate writes the prompt on this page. Different choices change the steps, not only the labels. Nothing is sent to a server when you press Generate, and the page does not need an API key. The first 3 generator uses are free. After that, a monthly membership is $1 USD per month. Example prompts and follow-ups stay free to copy.</p>
 
         <div class="usage" id="usage">
           <p class="usage-count" id="free-uses" role="status" aria-live="polite">You have 3 free uses left.</p>
-          <p class="usage-rule">Generating a prompt you have not generated before uses one. The first copy of the prompt in the box uses one if Generate has not already counted it, and copying it again does not. The first copy of each example uses one, and copying that same example again does not.</p>
+          <p class="usage-rule">Generating a combination you have not generated before uses one. The prompt already in the box when the page loads is a preview and does not count until you generate it or copy it. The first copy of a generated prompt uses one if Generate has not already counted it, and copying that same prompt again does not. Copying an example or a follow-up does not use one.</p>
         </div>
 
         <div class="studio">
@@ -169,12 +233,39 @@
               </div>
             </fieldset>
 
+            <fieldset aria-describedby="goal-hint">
+              <legend>Output goal</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="goal" value="still" checked><span>Still render</span></label>
+                <label class="choice"><input type="radio" name="goal" value="animation"><span>Short animation</span></label>
+                <label class="choice"><input type="radio" name="goal" value="walkable"><span>Walkable scene</span></label>
+                <label class="choice"><input type="radio" name="goal" value="glb"><span>Export GLB</span></label>
+              </div>
+              <p class="hint" id="goal-hint">Still render asks for one image. Short animation asks for about two seconds. Walkable scene asks for eye height and a clear floor. Export GLB asks for a model file.</p>
+            </fieldset>
+
+            <fieldset aria-describedby="connection-hint">
+              <legend>Connection</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="connection" value="background" checked><span>Background script</span></label>
+                <label class="choice"><input type="radio" name="connection" value="mcp"><span>Live MCP</span></label>
+              </div>
+              <p class="hint" id="connection-hint">Background script asks for a Python file and a Blender command. Live MCP asks Astra to edit the open Blender scene. This page does not connect to Blender.</p>
+            </fieldset>
+
             <div>
               <label class="field-label" for="idea">Your idea, optional</label>
               <textarea id="idea" name="idea" class="idea" maxlength="800" placeholder="A glass tea house on a cliff at dusk, with one paper lantern" aria-describedby="idea-hint"></textarea>
               <p class="hint" id="idea-hint">Leave this blank for a ready-made subject that matches the scene type. 800 characters at most. Ctrl+Enter, or Cmd+Enter on a Mac, also generates.</p>
             </div>
 
+            <div>
+              <label class="field-label" for="avoid">Leave out, optional</label>
+              <textarea id="avoid" name="avoid" class="idea idea-short" maxlength="400" placeholder="No people, no text, no neon trim" aria-describedby="avoid-hint"></textarea>
+              <p class="hint" id="avoid-hint">Written into the prompt as a hard limit. 400 characters at most.</p>
+            </div>
+
+            <p class="option-summary" id="option-summary">Selected now: Still render · Background script · Architecture · Photorealistic · Wide establishing shot · Detailed.</p>
             <button class="btn btn-primary" type="submit">Generate</button>
           </form>
 
@@ -182,11 +273,12 @@
             <div class="output-bar">
               <div>
                 <h3 id="output-heading">Your prompt</h3>
+                <p class="word-count" id="prompt-summary">The preview matches the selected options.</p>
                 <p class="word-count" id="word-count">Ready when you generate</p>
               </div>
               <button class="btn btn-copy" type="button" id="copy-prompt" data-copy-target="prompt-output" data-label="Copy prompt">Copy prompt</button>
             </div>
-            <p class="stale" id="stale-note" hidden>You changed the options. Press Generate to refresh the prompt.</p>
+            <p class="stale" id="stale-note" hidden>You changed the options. Press Generate to refresh the prompt and the follow-ups.</p>
             <p class="confirm" id="generator-copy-note" hidden></p>
             <label class="visually-hidden" for="prompt-output">Generated prompt</label>
             <textarea class="prompt-output" id="prompt-output" spellcheck="false">Press Generate to write your prompt.</textarea>
@@ -197,8 +289,8 @@
           <p class="membership-kicker">Required to continue</p>
           <h3 id="membership-heading" tabindex="-1">Monthly membership</h3>
           <p class="membership-price">$1 <abbr title="United States dollars">USD</abbr> <span>per month</span></p>
-          <p>You have used your 3 free uses. Monthly membership costs 1 US dollar per month. It is required to continue with a new prompt or a new example.</p>
-          <p>Paying opens the Waffo checkout for $1 per month. After you pay, come back and enter the email address from that payment.</p>
+          <p>You have used your 3 free generator uses. Monthly membership costs 1 US dollar per month. It is required to generate a new prompt, or to copy a generated prompt you have not already received. Example prompts and follow-up prompts stay free to copy.</p>
+          <p>Paying opens the Waffo checkout for $1 per month. Opening that checkout does not unlock this page. After you pay, come back and enter the email address from that payment.</p>
           <a class="btn btn-primary btn-membership" id="membership-start" href="https://pancake.waffo.ai/store/limerence-5x3vmcer/product/PROD_57HlmvonAZFhBQqN8n7m4i?type=subscription&amp;currency=USD">Start monthly membership</a>
           <form class="membership-form" id="membership-check-form">
             <label class="field-label" for="membership-email">Email from your Waffo payment</label>
@@ -209,22 +301,29 @@
         </section>
       </section>
 
+      <section class="section" id="follow-ups" aria-labelledby="follow-heading">
+        <h2 id="follow-heading">Follow-up prompts</h2>
+        <p class="intro">Send one of these after the prompt above, in the same Astra conversation. They match the prompt in the box. If that box is locked, they match the options you have selected. Copying a follow-up does not use a free generation.</p>
+        <div class="follow-grid" id="follow-grid"></div>
+      </section>
+
       <section class="section" id="examples" aria-labelledby="examples-heading">
-        <h2 id="examples-heading">GPT-6.3 Astra Blender tutorial prompts</h2>
-        <p class="intro">Eight ready-made prompts for different scenes. Copy any one into GPT-6.3 Astra as it stands, or borrow its shape for your own idea. Each prompt was written for this page. The first copy of an example counts as one free use.</p>
-        <p class="usage-count usage-examples" id="free-uses-examples">You have 3 free uses left.</p>
+        <h2 id="examples-heading">Example prompts</h2>
+        <p class="intro">Eight prompts for different jobs. Each one says what it is for, and each one includes a follow-up to send after the first result. Copying an example or its follow-up does not use a free generation.</p>
 
         <div class="example-grid">
           <article class="example">
             <div class="example-top">
               <h3>Courtyard house at late afternoon</h3>
-              <button class="btn btn-ghost" type="button" data-copy-target="ex-1" data-label="Copy" aria-label="Copy courtyard house prompt">Copy</button>
+              <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="example" data-copy-target="ex-1" data-label="Copy" aria-label="Copy courtyard house prompt">Copy</button>
             </div>
-            <p class="tags">Architecture · Photorealistic · Wide establishing shot · Detailed</p>
+            <p class="tags">Architecture · Photorealistic · Wide establishing shot · Still render</p>
+            <p class="purpose"><span class="kicker">Use this when</span> you want a first photoreal still of a building, before any camera move.</p>
             <p class="summary">A limestone court, one citrus tree, and a low west sun.</p>
             <pre class="example-prompt" id="ex-1">You are GPT-6.3 Astra. Write one Blender Python script that builds the whole scene below from an empty file. Then run Blender in background mode, render a preview PNG, look at that render, and keep improving the script until the image matches this brief.
 
 Scene brief
+- Output: Still render
 - Scene type: Architecture
 - Subject: A U-shaped courtyard house in warm limestone, with a dark timber gallery, clay roof tiles, a stone path from the street gate, and one citrus tree in the court. Late afternoon.
 - Visual style: Photorealistic
@@ -240,18 +339,28 @@ What you must do
 3. Look at the preview PNG. Check that the house, the tree, and the path share one ground plane, and that the light comes from the west.
 4. Keep improving the script, and render again after each change. Stop when the preview looks like a finished courtyard, not a massing study.
 5. Reply with the final script, the exact background-mode command you ran, and a short note of what you changed after looking at each render.</pre>
+            <div class="example-follow">
+              <div class="example-top">
+                <h4>Follow-up</h4>
+                <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="follow-up" data-copy-target="ex-1-next" data-label="Copy follow-up" aria-label="Copy courtyard house follow-up">Copy follow-up</button>
+              </div>
+              <p class="purpose"><span class="kicker">Send this next</span> if the court looks like a massing study, or the light is not coming from the west.</p>
+              <pre class="example-prompt" id="ex-1-next">Look at the courtyard preview. The light should come from the west, and the tree, the path, and the house should share one ground plane. If the court reads as a massing study, add the gallery, the gate, and the clay tiles, then render again from the same wide camera. Do not add people. Stop when the late-afternoon light crosses the court.</pre>
+            </div>
           </article>
 
           <article class="example">
             <div class="example-top">
               <h3>Ink portrait of a ferry pilot</h3>
-              <button class="btn btn-ghost" type="button" data-copy-target="ex-2" data-label="Copy" aria-label="Copy ferry pilot prompt">Copy</button>
+              <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="example" data-copy-target="ex-2" data-label="Copy" aria-label="Copy ferry pilot prompt">Copy</button>
             </div>
-            <p class="tags">Character · Ink wash · Close-up · Detailed</p>
+            <p class="tags">Character · Ink wash · Close-up · Still render</p>
+            <p class="purpose"><span class="kicker">Use this when</span> a character close-up should look like ink on paper, not a photograph.</p>
             <p class="summary">Head and shoulders, wool cap, mist, and a quiet ink palette.</p>
             <pre class="example-prompt" id="ex-2">You are GPT-6.3 Astra. Write one Blender Python script that builds the whole scene below from an empty file. Then run Blender in background mode, render a preview PNG, look at that render, and keep improving the script until the image matches this brief.
 
 Scene brief
+- Output: Still render
 - Scene type: Character
 - Subject: Head and shoulders of an older ferry pilot. Wool cap, collar turned up, lined face, pale mist behind. The mood is sumi-e ink, not a photograph.
 - Visual style: Ink wash
@@ -267,18 +376,28 @@ What you must do
 3. Look at the preview PNG. Check that the face fills the frame, the palette stays nearly monochrome, and the background stays quiet.
 4. Keep improving the script, and render again after each change. Stop when the portrait feels like ink on paper.
 5. Reply with the final script, the exact background-mode command you ran, and a short note of what you changed after looking at each render.</pre>
+            <div class="example-follow">
+              <div class="example-top">
+                <h4>Follow-up</h4>
+                <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="follow-up" data-copy-target="ex-2-next" data-label="Copy follow-up" aria-label="Copy ferry pilot follow-up">Copy follow-up</button>
+              </div>
+              <p class="purpose"><span class="kicker">Send this next</span> if the background gets busy or the colors turn photographic.</p>
+              <pre class="example-prompt" id="ex-2-next">Look at the portrait. If the background is busy, or the colors look photographic, simplify to a near-monochrome ink palette and keep the face filling the frame. Do not add a harbor. Render the same close-up again.</pre>
+            </div>
           </article>
 
           <article class="example">
             <div class="example-top">
               <h3>Isometric scout rover</h3>
-              <button class="btn btn-ghost" type="button" data-copy-target="ex-3" data-label="Copy" aria-label="Copy scout rover prompt">Copy</button>
+              <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="example" data-copy-target="ex-3" data-label="Copy" aria-label="Copy scout rover prompt">Copy</button>
             </div>
-            <p class="tags">Vehicle · Low poly · Isometric · Simple</p>
+            <p class="tags">Vehicle · Low poly · Isometric · Export GLB</p>
+            <p class="purpose"><span class="kicker">Use this when</span> you want a simple vehicle and a GLB you can open in another tool.</p>
             <p class="summary">A six-wheel rover in three flat colors, seen from above the corner.</p>
-            <pre class="example-prompt" id="ex-3">You are GPT-6.3 Astra. Write one Blender Python script that builds the whole scene below from an empty file. Then run Blender in background mode, render a preview PNG, look at that render, and keep improving the script until the image matches this brief.
+            <pre class="example-prompt" id="ex-3">You are GPT-6.3 Astra. Build the vehicle below in one Blender Python script, render a preview, and export a GLB with Blender's built-in glTF exporter.
 
 Scene brief
+- Output: Export GLB
 - Scene type: Vehicle
 - Subject: A chunky six-wheel scout rover with a small cabin, a short mast, and a rear rack. Three flat colors only: sand, charcoal, and one rust-red panel.
 - Visual style: Low poly
@@ -286,53 +405,77 @@ Scene brief
 - Detail level: Simple
 
 How to build it
-Use faceted meshes, no subdivision, and no photoreal textures. Sit the rover on a simple round ground. Keep the edges parallel. The silhouette should read at a small size. Use only Blender's built-in Python API (bpy). Do not download add-ons or models.
+Use faceted meshes, no subdivision, and no photoreal textures. Sit the rover on a simple round ground. Keep the edges parallel. The silhouette should read at a small size. Use meters. Apply scale before export so a leftover transform does not blow the rover up. Name the three materials. Use only Blender's built-in Python API (bpy). Do not download add-ons or models.
 
 What you must do
-1. Start from an empty Blender file. Delete the default cube, light, and camera, then build the full scene in one Python script.
-2. Run Blender in background mode and render a preview PNG. Make the script save the image as preview.png. Use a command of this form: blender --background --python scene.py
-3. Look at the preview PNG. Check that the rover reads in one glance, the colors stay flat, and the camera has no perspective distortion.
-4. Keep improving the script, and render again after each change. Stop when the rover is clear and simple.
-5. Reply with the final script, the exact background-mode command you ran, and a short note of what you changed after looking at each render.</pre>
+1. Start from an empty Blender file. Delete the default cube, light, and camera, then build the rover in one Python script.
+2. Render a preview PNG from the isometric camera and save it as preview.png.
+3. Export scene.glb with bpy.ops.export_scene.gltf, format GLB. The file should contain the rover meshes and the three named materials.
+4. Run Blender in background mode. Use a command of this form: blender --background --python scene.py
+5. Check preview.png for a readable rover, flat colors, and no perspective distortion. Check that scene.glb exists and is not empty.
+6. If the preview looks right but the GLB would lose the colors, put the colors on the materials and export again.
+7. Reply with the final script, the exact command, the GLB path, and what you changed after looking at the preview.</pre>
+            <div class="example-follow">
+              <div class="example-top">
+                <h4>Follow-up</h4>
+                <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="follow-up" data-copy-target="ex-3-next" data-label="Copy follow-up" aria-label="Copy scout rover follow-up">Copy follow-up</button>
+              </div>
+              <p class="purpose"><span class="kicker">Send this next</span> after you open the GLB, not only the preview image.</p>
+              <pre class="example-prompt" id="ex-3-next">Open the GLB, not only the preview. If the wheels intersect, the scale is wrong, or a material came through as a flat default, fix the mesh and the named materials, export scene.glb again, and render one more preview from the isometric camera. Keep the three colors.</pre>
+            </div>
           </article>
 
           <article class="example">
             <div class="example-top">
               <h3>Cedar river fly-through</h3>
-              <button class="btn btn-ghost" type="button" data-copy-target="ex-4" data-label="Copy" aria-label="Copy cedar river prompt">Copy</button>
+              <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="example" data-copy-target="ex-4" data-label="Copy" aria-label="Copy cedar river prompt">Copy</button>
             </div>
-            <p class="tags">Environment · Stylized · Fly-through · Detailed</p>
+            <p class="tags">Environment · Stylized · Short animation · Detailed</p>
+            <p class="purpose"><span class="kicker">Use this when</span> a still is not enough and you want a short fly-through.</p>
             <p class="summary">A pale river, dark trees, and one fallen log in the foreground.</p>
-            <pre class="example-prompt" id="ex-4">You are GPT-6.3 Astra. Write one Blender Python script that builds the whole scene below from an empty file. Then run Blender in background mode, render a preview PNG, look at that render, and keep improving the script until the image matches this brief.
+            <pre class="example-prompt" id="ex-4">You are GPT-6.3 Astra. Build the gorge below in one Blender Python script, animate a short fly-through, and render proof frames from that move.
 
 Scene brief
+- Output: Short animation, 24 fps, frames 1 to 48
 - Scene type: Environment
 - Subject: A stylized cedar gorge. A pale river, dark simplified trees, a gravel bar, and one fallen log in the foreground. Limited color: moss green, milky water, and warm stone.
 - Visual style: Stylized
-- Camera: Fly-through. Render the preview from the frame where the log and the river bend are both easy to read. Keep the camera path in the file.
+- Camera: A slow fly-through down the river. Frame 24 should show the log and the river bend together.
 - Detail level: Detailed
 
 How to build it
-Build a foreground, a middle distance, and far cliffs so the gorge feels deep. Add a short smooth camera path that drifts down the river. Exaggerate shape more than texture. Use only Blender's built-in Python API (bpy). Do not download add-ons or models.
+Build a foreground, a middle distance, and far cliffs so the gorge feels deep. Exaggerate shape more than texture. Keep the camera path in the file. Use only Blender's built-in Python API (bpy). Do not download add-ons or models.
 
 What you must do
-1. Start from an empty Blender file. Delete the default cube, light, and camera, then build the full scene in one Python script.
-2. Run Blender in background mode and render a preview PNG. Make the script save the image as preview.png. Use a command of this form: blender --background --python scene.py
-3. Look at the preview PNG. Check that the log is in the foreground, the river leads the eye, and the chosen frame is a clear moment on the path.
-4. Keep improving the script, and render again after each change. Stop when the gorge has depth and a single focal point.
-5. Reply with the final script, the exact background-mode command you ran, and a short note of what you changed after looking at each render.</pre>
+1. Start from an empty Blender file. Delete the default cube, light, and camera, then build the gorge in one Python script.
+2. Set 24 fps and frames 1 to 48. Animate a slow move down the river. Save frame 24 as preview.png. Save the file as scene.blend.
+3. Run: blender --background --python scene.py
+4. Look at preview.png. Then render three proof frames only: blender -b scene.blend -o //proof_ -f 1
+   Run that again with -f 24 and with -f 48.
+5. Check that the log stays readable, the river leads the eye, and the move does not pop. Fix the script before you render all 48 frames at high quality.
+6. Reply with the final script, the commands, and what you changed after each proof frame.</pre>
+            <div class="example-follow">
+              <div class="example-top">
+                <h4>Follow-up</h4>
+                <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="follow-up" data-copy-target="ex-4-next" data-label="Copy follow-up" aria-label="Copy cedar river follow-up">Copy follow-up</button>
+              </div>
+              <p class="purpose"><span class="kicker">Send this next</span> if the log leaves the frame or the river bend is hard to read.</p>
+              <pre class="example-prompt" id="ex-4-next">Play the camera move. If the log leaves the frame, or the river bend is unreadable, slow the path and keep frame 24 as the moment where both are clear. Render frame 1, frame 24, and frame 48. Do not add buildings.</pre>
+            </div>
           </article>
 
           <article class="example">
             <div class="example-top">
               <h3>Camp kit on a wooden table</h3>
-              <button class="btn btn-ghost" type="button" data-copy-target="ex-5" data-label="Copy" aria-label="Copy camp kit prompt">Copy</button>
+              <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="example" data-copy-target="ex-5" data-label="Copy" aria-label="Copy camp kit prompt">Copy</button>
             </div>
             <p class="tags">Game props · Photorealistic · Close-up · Extra high</p>
+            <p class="purpose"><span class="kicker">Use this when</span> you want wear and close-up materials on a small prop kit.</p>
             <p class="summary">Lantern, map, compass, and a tin cup, tightly framed.</p>
             <pre class="example-prompt" id="ex-5">You are GPT-6.3 Astra. Write one Blender Python script that builds the whole scene below from an empty file. Then run Blender in background mode, render a preview PNG, look at that render, and keep improving the script until the image matches this brief.
 
 Scene brief
+- Output: Still render
 - Scene type: Game props
 - Subject: A brass lantern, a folded paper map, a compass, and a tin cup on a worn wooden table.
 - Visual style: Photorealistic
@@ -348,45 +491,66 @@ What you must do
 3. Look at the preview PNG. Check the lantern glass, the compass marks, and the focus falling off across the table.
 4. Keep improving the script, and render again after each change. Stop when the materials look handled, not freshly spawned.
 5. Reply with the final script, the exact background-mode command you ran, and a short note of what you changed after looking at each render.</pre>
+            <div class="example-follow">
+              <div class="example-top">
+                <h4>Follow-up</h4>
+                <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="follow-up" data-copy-target="ex-5-next" data-label="Copy follow-up" aria-label="Copy camp kit follow-up">Copy follow-up</button>
+              </div>
+              <p class="purpose"><span class="kicker">Send this next</span> when the props look new instead of handled.</p>
+              <pre class="example-prompt" id="ex-5-next">The objects are the lantern, the map, the compass, and the tin cup. Keep that set. Add dust, a dent in the cup, and scratches in the brass. Do not add a new prop. Render the same close-up.</pre>
+            </div>
           </article>
 
           <article class="example">
             <div class="example-top">
               <h3>Habitat corridor</h3>
-              <button class="btn btn-ghost" type="button" data-copy-target="ex-6" data-label="Copy" aria-label="Copy habitat corridor prompt">Copy</button>
+              <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="example" data-copy-target="ex-6" data-label="Copy" aria-label="Copy habitat corridor prompt">Copy</button>
             </div>
-            <p class="tags">Architecture · Sci-fi · Fly-through · Extra high</p>
+            <p class="tags">Architecture · Sci-fi · Walkable scene · Extra high</p>
+            <p class="purpose"><span class="kicker">Use this when</span> you want a space you can move through at eye height.</p>
             <p class="summary">A curved orbital corridor and a viewport onto a blue planet.</p>
-            <pre class="example-prompt" id="ex-6">You are GPT-6.3 Astra. Write one Blender Python script that builds the whole scene below from an empty file. Then run Blender in background mode, render a preview PNG, look at that render, and keep improving the script until the image matches this brief.
+            <pre class="example-prompt" id="ex-6">You are GPT-6.3 Astra. Build the corridor below as a space a person could walk through, and render a still from eye height.
 
 Scene brief
+- Output: Walkable scene
 - Scene type: Architecture
 - Subject: A curved habitat corridor in orbit. Ribbed metal walls, a handrail, a strip of warm practical lights, and a tall viewport onto a blue planet. No people.
 - Visual style: Sci-fi
-- Camera: Fly-through moving forward through the corridor. Render the preview at the moment the planet fills the viewport. Keep the path in the file.
+- Camera: Eye height, about 1.6 meters, looking along the corridor so the planet sits in the viewport
 - Detail level: Extra high
 
 How to build it
-Repeat coherent wall modules along the curve. Add panel seams, a little scuffing, and a few emissive light strips. Mix metal and glass. Do not cover every surface in random greebles. Use only Blender's built-in Python API (bpy). Do not download add-ons or models.
+Repeat coherent wall modules along the curve. Add panel seams, a little scuffing, and a few emissive light strips. Keep a continuous floor. Where the corridor passes a bulkhead, the opening should be about 2.1 meters high. Do not cover every surface in random greebles. Use only Blender's built-in Python API (bpy). Do not download add-ons or models.
 
 What you must do
-1. Start from an empty Blender file. Delete the default cube, light, and camera, then build the full scene in one Python script.
-2. Run Blender in background mode and render a preview PNG. Make the script save the image as preview.png. Use a command of this form: blender --background --python scene.py
-3. Look at the preview PNG. Check that the corridor curves, the planet sits in the viewport, and the frame belongs to the camera path.
-4. Keep improving the script, and render again after each change. Stop when the corridor feels built, lit, and walkable.
-5. Reply with the final script, the exact background-mode command you ran, and a short note of what you changed after looking at each render.</pre>
+1. Start from an empty Blender file. Delete the default cube, light, and camera, then build the corridor in one Python script.
+2. Place the camera on the floor path at about 1.6 meters. Nothing should intersect that path. Save preview.png from that camera.
+3. Run: blender --background --python scene.py
+4. Look at the preview. Check the curve, the planet in the viewport, the floor under the camera, and the handrail height.
+5. Keep improving the script, and render again after each change. Stop when the corridor feels built, lit, and walkable.
+6. Reply with the final script, the exact command, and what you changed after looking at each render.</pre>
+            <div class="example-follow">
+              <div class="example-top">
+                <h4>Follow-up</h4>
+                <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="follow-up" data-copy-target="ex-6-next" data-label="Copy follow-up" aria-label="Copy habitat corridor follow-up">Copy follow-up</button>
+              </div>
+              <p class="purpose"><span class="kicker">Send this next</span> if the camera clips the rail or the floor breaks.</p>
+              <pre class="example-prompt" id="ex-6-next">Move the camera to about 1.6 meters and walk it along the corridor. If the handrail hits the camera, or the floor breaks, fix the path and render that eye-height view again. Keep the planet in the viewport. Do not add people.</pre>
+            </div>
           </article>
 
           <article class="example">
             <div class="example-top">
               <h3>Street musician under an awning</h3>
-              <button class="btn btn-ghost" type="button" data-copy-target="ex-7" data-label="Copy" aria-label="Copy street musician prompt">Copy</button>
+              <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="example" data-copy-target="ex-7" data-label="Copy" aria-label="Copy street musician prompt">Copy</button>
             </div>
             <p class="tags">Character · Stylized · Wide establishing shot · Simple</p>
+            <p class="purpose"><span class="kicker">Use this when</span> you want a readable character with very little geometry.</p>
             <p class="summary">A lute player, a stool, and one cloth awning against a plain wall.</p>
             <pre class="example-prompt" id="ex-7">You are GPT-6.3 Astra. Write one Blender Python script that builds the whole scene below from an empty file. Then run Blender in background mode, render a preview PNG, look at that render, and keep improving the script until the image matches this brief.
 
 Scene brief
+- Output: Still render
 - Scene type: Character
 - Subject: A street musician with a lute, seated on a low stool, under one cloth awning against a plain wall. Friendly pose, exaggerated silhouette, a three-color costume.
 - Visual style: Stylized
@@ -402,18 +566,28 @@ What you must do
 3. Look at the preview PNG. Check that the musician, stool, and awning all fit in frame, and that the shapes stay simple.
 4. Keep improving the script, and render again after each change. Stop when the silhouette reads at a glance.
 5. Reply with the final script, the exact background-mode command you ran, and a short note of what you changed after looking at each render.</pre>
+            <div class="example-follow">
+              <div class="example-top">
+                <h4>Follow-up</h4>
+                <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="follow-up" data-copy-target="ex-7-next" data-label="Copy follow-up" aria-label="Copy street musician follow-up">Copy follow-up</button>
+              </div>
+              <p class="purpose"><span class="kicker">Send this next</span> if the shapes got fussy and the silhouette is hard to read.</p>
+              <pre class="example-prompt" id="ex-7-next">Look at the silhouette. The musician, the stool, and the awning should read at a glance against the plain wall. If the shapes got fussy, remove detail until the three-color costume is obvious. Keep the wide framing.</pre>
+            </div>
           </article>
 
           <article class="example">
             <div class="example-top">
               <h3>Shuttle nose on the pad</h3>
-              <button class="btn btn-ghost" type="button" data-copy-target="ex-8" data-label="Copy" aria-label="Copy shuttle nose prompt">Copy</button>
+              <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="example" data-copy-target="ex-8" data-label="Copy" aria-label="Copy shuttle nose prompt">Copy</button>
             </div>
             <p class="tags">Vehicle · Sci-fi · Close-up · Detailed</p>
+            <p class="purpose"><span class="kicker">Use this when</span> you want a hard-surface close-up, and a way back if a later pass adds clutter.</p>
             <p class="summary">Canopy glass, a nose seam, and one cyan status light.</p>
             <pre class="example-prompt" id="ex-8">You are GPT-6.3 Astra. Write one Blender Python script that builds the whole scene below from an empty file. Then run Blender in background mode, render a preview PNG, look at that render, and keep improving the script until the image matches this brief.
 
 Scene brief
+- Output: Still render
 - Scene type: Vehicle
 - Subject: The nose and cockpit canopy of a small orbital shuttle on a dark pad. Panel lines, a frosted canopy, and one cyan status light.
 - Visual style: Sci-fi
@@ -429,32 +603,52 @@ What you must do
 3. Look at the preview PNG. Check the canopy, the nose seam, and that the framing stays a close-up.
 4. Keep improving the script, and render again after each change. Stop when the materials and the light feel intentional.
 5. Reply with the final script, the exact background-mode command you ran, and a short note of what you changed after looking at each render.</pre>
+            <div class="example-follow">
+              <div class="example-top">
+                <h4>Follow-up</h4>
+                <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="follow-up" data-copy-target="ex-8-next" data-label="Copy follow-up" aria-label="Copy shuttle nose follow-up">Copy follow-up</button>
+              </div>
+              <p class="purpose"><span class="kicker">Send this next</span> if a later pass added lights and clutter you did not ask for.</p>
+              <pre class="example-prompt" id="ex-8-next">The last pass may have added clutter. Go back to the canopy frame, the nose seam, and one cyan status light. Remove extra lights and extra greebles. Render the same close-up. If the scene got worse, restore the previous version before changing anything else.</pre>
+            </div>
           </article>
         </div>
       </section>
 
       <section class="section callout" id="threejs" aria-labelledby="threejs-heading">
         <h2 id="threejs-heading">Astra 6.3 Three.js prompt</h2>
-        <p>This page writes Blender prompts. If you want a browser scene instead, copy any prompt and add this sentence at the end: "Build the same scene in Three.js, as one HTML file I can open locally, instead of a Blender script."</p>
+        <p>This page writes Blender prompts. If you want a browser scene instead, send this as a follow-up after a prompt you already like.</p>
+        <div class="example-top">
+          <p class="summary" id="threejs-prompt">Build the same scene in Three.js, as one HTML file I can open locally, instead of a Blender script. Keep the subject, the colors, and the camera. Do not add a new subject.</p>
+          <button class="btn btn-ghost" type="button" data-copy-free="1" data-copy-kind="follow-up" data-copy-target="threejs-prompt" data-label="Copy follow-up" aria-label="Copy Three.js follow-up">Copy follow-up</button>
+        </div>
       </section>
 
       <section class="section" id="faq" aria-labelledby="faq-heading">
         <h2 id="faq-heading">Questions</h2>
         <div class="faq-item">
           <h3>What does this page do?</h3>
-          <p>This page builds an English prompt from the scene, style, camera, and detail you pick. You copy it and paste it into GPT-6.3 Astra. Astra is the model that writes the Blender script. The sentences come from a template stored in this page. Nothing is sent to a server.</p>
+          <p>This page builds an English prompt from the scene, style, camera, detail, output goal, and connection you pick, plus anything you type in the idea and leave-out boxes. You copy it into GPT-6.3 Astra. Astra writes or drives the Blender work. The sentences come from templates stored in this page. Nothing is sent to a server when you press Generate. Under the prompt, the page also writes follow-up prompts for the next pass.</p>
         </div>
         <div class="faq-item">
           <h3>Does this site run Blender?</h3>
-          <p>No. It does not open Blender, render an image, or install anything. Generate only fills in the prompt. Blender runs later, on your own computer, if you use the steps written in the prompt.</p>
+          <p>No. It does not open Blender, render an image, or install anything. Generate only fills in the prompt. The connection choice changes the words in that prompt. It does not connect this website to Blender. Blender runs later, on your own computer, if you use the steps written in the prompt.</p>
         </div>
         <div class="faq-item">
           <h3>What is GPT-6.3 Astra?</h3>
-          <p>GPT-6.3 Astra is an OpenAI model. This site does not call OpenAI, and it does not ask for an API key. You paste the prompt into Astra yourself.</p>
+          <p>GPT-6.3 Astra is an OpenAI model. People use it in places such as Codex. This site does not call OpenAI, and it does not ask for an API key. You paste the prompt into Astra yourself.</p>
         </div>
         <div class="faq-item">
           <h3>Is this an official OpenAI site?</h3>
           <p>No. This site is unofficial and is not affiliated with OpenAI. It is not affiliated with the Blender project either. The names are used so you know where the prompt is meant to be pasted.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What counts as a free use?</h3>
+          <p>You get 3 free generator uses in this browser. Generating a combination you have not generated before uses one. The prompt shown when the page loads is a preview and does not count until you generate it or copy it. The first copy of a generated prompt uses one if Generate has not already counted that prompt, and copying it again does not. Copying an example or a follow-up does not use one. After 3 uses, a monthly membership of $1 USD is required to generate another prompt. Opening checkout does not unlock the page. After you pay, come back, enter the email from the payment, and press Check membership.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I use the prompt with Blender?</h3>
+          <p>Install Blender, open GPT-6.3 Astra (Codex is one place to do that), paste the generated prompt, look at the render or the open viewport, then paste a follow-up. A background script means Blender runs a Python file with no window. A live MCP connection means Astra edits a Blender window you already have open. This page does not install either one.</p>
         </div>
       </section>
     </div>
