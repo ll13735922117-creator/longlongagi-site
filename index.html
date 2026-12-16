@@ -1,257 +1,439 @@
 <!DOCTYPE html>
-<html lang="zh-Hans">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>AI 自媒体手册 · 龙龙</title>
-  <meta name="description" content="龙龙出售的数字手册《AI 自媒体手册》：按关卡练习小红书 AI 视频自媒体。月度订阅 9.90 美元。本页公开可读，无需登录。">
+  <title>Astra 6.3 Blender Prompt Generator</title>
+  <meta name="description" content="Write an Astra 6.3 blender prompt for GPT-6.3 Astra. Choose a scene, style, and camera, then copy a Blender script brief. Unofficial. Does not run Blender.">
+  <meta name="robots" content="index,follow">
+  <meta name="theme-color" content="#1c2822">
+  <meta name="format-detection" content="telephone=no">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Astra 6.3 Blender Prompt Generator">
+  <meta property="og:description" content="Write an Astra 6.3 blender prompt for GPT-6.3 Astra. Choose a scene, style, and camera, then copy a Blender script brief. Unofficial. Does not run Blender.">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Astra 6.3 Blender Prompt Generator">
+  <meta name="twitter:description" content="Write an Astra 6.3 blender prompt for GPT-6.3 Astra. Choose a scene, style, and camera, then copy a Blender script brief. Unofficial. Does not run Blender.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Astra 6.3 Blender Prompt Generator",
+    "applicationCategory": "DesignApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "disambiguatingDescription": "Unofficial fan tool. Not affiliated with OpenAI.",
+    "description": "Write an Astra 6.3 blender prompt for GPT-6.3 Astra. Choose a scene, style, and camera, then copy a Blender script brief. Unofficial. Does not run Blender.",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What does this page do?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "This page builds an English prompt from the scene, style, camera, and detail you pick. You copy it and paste it into GPT-6.3 Astra. Astra is the model that writes the Blender script. The sentences come from a template stored in this page. Nothing is sent to a server."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does this site run Blender?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It does not open Blender, render an image, or install anything. Generate only fills in the prompt. Blender runs later, on your own computer, if you use the steps written in the prompt."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is GPT-6.3 Astra?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "GPT-6.3 Astra is an OpenAI model. This site does not call OpenAI, and it does not ask for an API key. You paste the prompt into Astra yourself."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this an official OpenAI site?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. This site is unofficial and is not affiliated with OpenAI. It is not affiliated with the Blender project either. The names are used so you know where the prompt is meant to be pasted."
+        }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
-  <a class="skip" href="#main">跳到正文</a>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="index.html">
-        <span class="seal" aria-hidden="true">龙龙</span>
-        <span class="brand-text">
-          <strong>龙龙</strong>
-          <span>AI 自媒体手册</span>
-        </span>
-      </a>
-      <nav class="nav" aria-label="站点">
-        <a href="index.html" aria-current="page">首页</a>
-        <a href="pricing.html">价格</a>
-        <a href="terms.html">服务条款</a>
-        <a href="privacy.html">隐私政策</a>
+  <a class="skip" href="#generator">Skip to the generator</a>
+  <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+
+  <header class="site-header">
+    <div class="wrap">
+      <nav class="nav" aria-label="On this page">
+        <a href="#generator">Generator</a>
+        <a href="#examples">Examples</a>
+        <a href="#threejs">Three.js</a>
+        <a href="#faq">Questions</a>
       </nav>
-    </header>
+      <p class="eyebrow">Unofficial fan tool</p>
+      <h1>Astra 6.3 Blender Prompt Generator</h1>
+      <span class="rule" aria-hidden="true"></span>
+      <p class="lede">Write an Astra 6.3 blender prompt and paste it into GPT-6.3 Astra. It asks for one Blender Python script, a background render, and another pass after Astra looks at the preview.</p>
+      <ol class="steps">
+        <li>Choose a scene and a look</li>
+        <li>Press Generate</li>
+        <li>Copy the prompt into GPT-6.3 Astra</li>
+      </ol>
+    </div>
+  </header>
 
-    <main id="main">
-      <section class="mast">
-        <div>
-          <p class="kicker">数字手册 · 公开介绍 · 无需登录</p>
-          <h1>AI 自媒体手册</h1>
-          <p class="lede">一本中文数字手册，按关卡说明小红书 AI 视频自媒体怎么做下来：先用一种爆款模板做出第一条，再用软件测评或商单样片练演示，然后把素材库和选题库搭起来。</p>
-          <ul class="facts">
-            <li>
-              <span>卖什么</span>
-              <strong>按月订阅的数字手册，不是课程视频站</strong>
-            </li>
-            <li>
-              <span>做什么用</span>
-              <strong>用你自己的账号和素材，完成起号、样片和两个库</strong>
-            </li>
-            <li>
-              <span>怎么用</span>
-              <strong>开通后按关卡 0 到 5 阅读并练习，关卡 6 可选</strong>
-            </li>
-          </ul>
-          <div class="actions">
-            <a class="button" href="pricing.html">查看价格：9.90 美元 / 月</a>
-            <a class="button quiet" href="#use">看使用方式</a>
-          </div>
-          <p class="price-note">只有一个计划。价格已经写在<a href="pricing.html">价格页</a>，不需要写信询价。在线收款尚未接入，这些页面不会向你扣款。</p>
+  <main>
+    <div class="wrap">
+      <noscript>
+        <p class="noscript">JavaScript is off, so Generate cannot run. The example prompts further down are still in the page, and you can select and copy them by hand.</p>
+      </noscript>
+
+      <section class="section" id="generator" aria-labelledby="generator-heading">
+        <h2 id="generator-heading">Shape your GPT-6.3 Astra 3D prompt</h2>
+        <p class="intro">Choose a scene type, a visual style, a camera, and a level of detail. Add your own idea if you have one. Generate fills the prompt on this page. It does not contact a server, and it does not need an API key.</p>
+
+        <div class="studio">
+          <form class="panel" id="prompt-form" aria-label="Scene options">
+            <fieldset>
+              <legend>Scene type</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="scene" value="architecture" checked><span>Architecture</span></label>
+                <label class="choice"><input type="radio" name="scene" value="character"><span>Character</span></label>
+                <label class="choice"><input type="radio" name="scene" value="vehicle"><span>Vehicle</span></label>
+                <label class="choice"><input type="radio" name="scene" value="environment"><span>Environment</span></label>
+                <label class="choice"><input type="radio" name="scene" value="game-props"><span>Game props</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Visual style</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="style" value="photorealistic" checked><span>Photorealistic</span></label>
+                <label class="choice"><input type="radio" name="style" value="low-poly"><span>Low poly</span></label>
+                <label class="choice"><input type="radio" name="style" value="stylized"><span>Stylized</span></label>
+                <label class="choice"><input type="radio" name="style" value="ink-wash"><span>Ink wash</span></label>
+                <label class="choice"><input type="radio" name="style" value="sci-fi"><span>Sci-fi</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Camera</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="camera" value="wide" checked><span>Wide establishing shot</span></label>
+                <label class="choice"><input type="radio" name="camera" value="close"><span>Close-up</span></label>
+                <label class="choice"><input type="radio" name="camera" value="fly"><span>Fly-through</span></label>
+                <label class="choice"><input type="radio" name="camera" value="isometric"><span>Isometric</span></label>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>Detail level</legend>
+              <div class="choices">
+                <label class="choice"><input type="radio" name="detail" value="simple"><span>Simple</span></label>
+                <label class="choice"><input type="radio" name="detail" value="detailed" checked><span>Detailed</span></label>
+                <label class="choice"><input type="radio" name="detail" value="extra-high"><span>Extra high</span></label>
+              </div>
+            </fieldset>
+
+            <div>
+              <label class="field-label" for="idea">Your idea, optional</label>
+              <textarea id="idea" name="idea" class="idea" maxlength="800" placeholder="A glass tea house on a cliff at dusk, with one paper lantern" aria-describedby="idea-hint"></textarea>
+              <p class="hint" id="idea-hint">Leave this blank for a ready-made subject that matches the scene type. 800 characters at most. Ctrl+Enter, or Cmd+Enter on a Mac, also generates.</p>
+            </div>
+
+            <button class="btn btn-primary" type="submit">Generate</button>
+          </form>
+
+          <section class="output" aria-labelledby="output-heading">
+            <div class="output-bar">
+              <div>
+                <h3 id="output-heading">Your prompt</h3>
+                <p class="word-count" id="word-count">Ready when you generate</p>
+              </div>
+              <button class="btn btn-copy" type="button" id="copy-prompt" data-copy-target="prompt-output" data-label="Copy prompt">Copy prompt</button>
+            </div>
+            <p class="stale" id="stale-note" hidden>You changed the options. Press Generate to refresh the prompt.</p>
+            <p class="confirm" id="generator-copy-note" hidden></p>
+            <label class="visually-hidden" for="prompt-output">Generated prompt</label>
+            <textarea class="prompt-output" id="prompt-output" spellcheck="false">Press Generate to write your prompt.</textarea>
+          </section>
         </div>
-        <aside class="sidecard">
-          <h2>三条练习主线</h2>
-          <ol>
-            <li>
-              <span class="no">01</span>
-              <div>
-                <strong>爆款模板起号</strong>
-                <p>先按一种爆款模板做出第一条，再批量做、持续发。</p>
-              </div>
-            </li>
-            <li>
-              <span class="no">02</span>
-              <div>
-                <strong>软件测评／商单样片</strong>
-                <p>围绕一个具体场景，用真实操作和结果把产品讲清楚。</p>
-              </div>
-            </li>
-            <li>
-              <span class="no">03</span>
-              <div>
-                <strong>素材库与选题库</strong>
-                <p>把值得参考的作品收进来，扩展成自己的选题，确认后再继续做。</p>
-              </div>
-            </li>
-          </ol>
-        </aside>
       </section>
 
-      <p class="band">
-        <strong>范围说明</strong>
-        <span>手册依据生财有术 2026 年 11 月航海《小红书 AI 自媒体（视频）》整理，共 27 课，按关卡 0 至 6 排列。本站与生财有术、小红书没有隶属或赞助关系。官方课程的登录和课程视频都不在本产品里。</span>
-      </p>
+      <section class="section" id="examples" aria-labelledby="examples-heading">
+        <h2 id="examples-heading">GPT-6.3 Astra Blender tutorial prompts</h2>
+        <p class="intro">Eight ready-made prompts for different scenes. Copy any one into GPT-6.3 Astra as it stands, or borrow its shape for your own idea. Each prompt was written for this page.</p>
 
-      <section class="block" id="product">
-        <h2>这本手册是什么</h2>
-        <p class="intro">《AI 自媒体手册》是龙龙整理并出售的数字读物。订阅的是一个计费月内的个人阅读权限。阅读时按关卡往下做，材料换成你自己的账号、文案、素材和实测。手册不代替你发布，也不托管别人的课程录像。</p>
-        <div class="two">
-          <article class="panel">
-            <h3>你会读到的结构</h3>
-            <ul class="checklist">
-              <li>引言：这本手册怎么用，以及它和官方课程的差别。</li>
-              <li>第一阶段：把起号视频、样片、素材库和选题库做出来。</li>
-              <li>第二阶段：进阶练习。关卡 6 可以按自己的短板选做，也可以不做。</li>
-            </ul>
+        <div class="example-grid">
+          <article class="example">
+            <div class="example-top">
+              <h3>Courtyard house at late afternoon</h3>
+              <button class="btn btn-ghost" type="button" data-copy-target="ex-1" data-label="Copy" aria-label="Copy courtyard house prompt">Copy</button>
+            </div>
+            <p class="tags">Architecture · Photorealistic · Wide establishing shot · Detailed</p>
+            <p class="summary">A limestone court, one citrus tree, and a low west sun.</p>
+            <pre class="example-prompt" id="ex-1">You are GPT-6.3 Astra. Write one Blender Python script that builds the whole scene below from an empty file. Then run Blender in background mode, render a preview PNG, look at that render, and keep improving the script until the image matches this brief.
+
+Scene brief
+- Scene type: Architecture
+- Subject: A U-shaped courtyard house in warm limestone, with a dark timber gallery, clay roof tiles, a stone path from the street gate, and one citrus tree in the court. Late afternoon.
+- Visual style: Photorealistic
+- Camera: Wide establishing shot, about a 28mm lens, with the whole court and a little sky
+- Detail level: Detailed
+
+How to build it
+Use metric scale. A door is about 2.1 meters tall. Model the walls, floors, roof, gallery posts, gate, path, and tree in this single script. Materials should feel like dusty stone, worn tile, and oiled wood, with soft contact shadows. Light the court with a low west sun and a pale sky so the shadows stretch across the ground. Use only Blender's built-in Python API (bpy). Do not download add-ons or models.
+
+What you must do
+1. Start from an empty Blender file. Delete the default cube, light, and camera, then build the full scene in one Python script.
+2. Run Blender in background mode and render a preview PNG. Make the script save the image as preview.png. Use a command of this form: blender --background --python scene.py
+3. Look at the preview PNG. Check that the house, the tree, and the path share one ground plane, and that the light comes from the west.
+4. Keep improving the script, and render again after each change. Stop when the preview looks like a finished courtyard, not a massing study.
+5. Reply with the final script, the exact background-mode command you ran, and a short note of what you changed after looking at each render.</pre>
           </article>
-          <article class="panel">
-            <h3>你需要自己准备</h3>
-            <ul class="checklist">
-              <li>一个可以登录、可以发布的小红书账号。</li>
-              <li>电脑和手机，用来录屏、拍摄和录音。</li>
-              <li>手册里提到的剪辑、脚本和数据工具。这些工具另计费用，不包含在 9.90 美元里。</li>
-            </ul>
+
+          <article class="example">
+            <div class="example-top">
+              <h3>Ink portrait of a ferry pilot</h3>
+              <button class="btn btn-ghost" type="button" data-copy-target="ex-2" data-label="Copy" aria-label="Copy ferry pilot prompt">Copy</button>
+            </div>
+            <p class="tags">Character · Ink wash · Close-up · Detailed</p>
+            <p class="summary">Head and shoulders, wool cap, mist, and a quiet ink palette.</p>
+            <pre class="example-prompt" id="ex-2">You are GPT-6.3 Astra. Write one Blender Python script that builds the whole scene below from an empty file. Then run Blender in background mode, render a preview PNG, look at that render, and keep improving the script until the image matches this brief.
+
+Scene brief
+- Scene type: Character
+- Subject: Head and shoulders of an older ferry pilot. Wool cap, collar turned up, lined face, pale mist behind. The mood is sumi-e ink, not a photograph.
+- Visual style: Ink wash
+- Camera: Close-up, longer lens, shallow depth of field, face filling most of the frame
+- Detail level: Detailed
+
+How to build it
+Model one character and a quiet mist plane. Keep a near-monochrome ink palette, large empty areas, and a few dark accents on the cap and the eyes. No bright costume colors and no busy harbor behind the head. Use only Blender's built-in Python API (bpy). Do not download add-ons or models.
+
+What you must do
+1. Start from an empty Blender file. Delete the default cube, light, and camera, then build the full scene in one Python script.
+2. Run Blender in background mode and render a preview PNG. Make the script save the image as preview.png. Use a command of this form: blender --background --python scene.py
+3. Look at the preview PNG. Check that the face fills the frame, the palette stays nearly monochrome, and the background stays quiet.
+4. Keep improving the script, and render again after each change. Stop when the portrait feels like ink on paper.
+5. Reply with the final script, the exact background-mode command you ran, and a short note of what you changed after looking at each render.</pre>
+          </article>
+
+          <article class="example">
+            <div class="example-top">
+              <h3>Isometric scout rover</h3>
+              <button class="btn btn-ghost" type="button" data-copy-target="ex-3" data-label="Copy" aria-label="Copy scout rover prompt">Copy</button>
+            </div>
+            <p class="tags">Vehicle · Low poly · Isometric · Simple</p>
+            <p class="summary">A six-wheel rover in three flat colors, seen from above the corner.</p>
+            <pre class="example-prompt" id="ex-3">You are GPT-6.3 Astra. Write one Blender Python script that builds the whole scene below from an empty file. Then run Blender in background mode, render a preview PNG, look at that render, and keep improving the script until the image matches this brief.
+
+Scene brief
+- Scene type: Vehicle
+- Subject: A chunky six-wheel scout rover with a small cabin, a short mast, and a rear rack. Three flat colors only: sand, charcoal, and one rust-red panel.
+- Visual style: Low poly
+- Camera: Isometric, orthographic, whole vehicle in frame with a margin
+- Detail level: Simple
+
+How to build it
+Use faceted meshes, no subdivision, and no photoreal textures. Sit the rover on a simple round ground. Keep the edges parallel. The silhouette should read at a small size. Use only Blender's built-in Python API (bpy). Do not download add-ons or models.
+
+What you must do
+1. Start from an empty Blender file. Delete the default cube, light, and camera, then build the full scene in one Python script.
+2. Run Blender in background mode and render a preview PNG. Make the script save the image as preview.png. Use a command of this form: blender --background --python scene.py
+3. Look at the preview PNG. Check that the rover reads in one glance, the colors stay flat, and the camera has no perspective distortion.
+4. Keep improving the script, and render again after each change. Stop when the rover is clear and simple.
+5. Reply with the final script, the exact background-mode command you ran, and a short note of what you changed after looking at each render.</pre>
+          </article>
+
+          <article class="example">
+            <div class="example-top">
+              <h3>Cedar river fly-through</h3>
+              <button class="btn btn-ghost" type="button" data-copy-target="ex-4" data-label="Copy" aria-label="Copy cedar river prompt">Copy</button>
+            </div>
+            <p class="tags">Environment · Stylized · Fly-through · Detailed</p>
+            <p class="summary">A pale river, dark trees, and one fallen log in the foreground.</p>
+            <pre class="example-prompt" id="ex-4">You are GPT-6.3 Astra. Write one Blender Python script that builds the whole scene below from an empty file. Then run Blender in background mode, render a preview PNG, look at that render, and keep improving the script until the image matches this brief.
+
+Scene brief
+- Scene type: Environment
+- Subject: A stylized cedar gorge. A pale river, dark simplified trees, a gravel bar, and one fallen log in the foreground. Limited color: moss green, milky water, and warm stone.
+- Visual style: Stylized
+- Camera: Fly-through. Render the preview from the frame where the log and the river bend are both easy to read. Keep the camera path in the file.
+- Detail level: Detailed
+
+How to build it
+Build a foreground, a middle distance, and far cliffs so the gorge feels deep. Add a short smooth camera path that drifts down the river. Exaggerate shape more than texture. Use only Blender's built-in Python API (bpy). Do not download add-ons or models.
+
+What you must do
+1. Start from an empty Blender file. Delete the default cube, light, and camera, then build the full scene in one Python script.
+2. Run Blender in background mode and render a preview PNG. Make the script save the image as preview.png. Use a command of this form: blender --background --python scene.py
+3. Look at the preview PNG. Check that the log is in the foreground, the river leads the eye, and the chosen frame is a clear moment on the path.
+4. Keep improving the script, and render again after each change. Stop when the gorge has depth and a single focal point.
+5. Reply with the final script, the exact background-mode command you ran, and a short note of what you changed after looking at each render.</pre>
+          </article>
+
+          <article class="example">
+            <div class="example-top">
+              <h3>Camp kit on a wooden table</h3>
+              <button class="btn btn-ghost" type="button" data-copy-target="ex-5" data-label="Copy" aria-label="Copy camp kit prompt">Copy</button>
+            </div>
+            <p class="tags">Game props · Photorealistic · Close-up · Extra high</p>
+            <p class="summary">Lantern, map, compass, and a tin cup, tightly framed.</p>
+            <pre class="example-prompt" id="ex-5">You are GPT-6.3 Astra. Write one Blender Python script that builds the whole scene below from an empty file. Then run Blender in background mode, render a preview PNG, look at that render, and keep improving the script until the image matches this brief.
+
+Scene brief
+- Scene type: Game props
+- Subject: A brass lantern, a folded paper map, a compass, and a tin cup on a worn wooden table.
+- Visual style: Photorealistic
+- Camera: Close-up on the lantern glass and the compass
+- Detail level: Extra high
+
+How to build it
+Push surface detail: dust, a dent in the cup, paper fiber in the map, and fine scratches in the brass. Use a shallow depth of field. Light the table with a warm practical glow from the lantern and a soft cool fill. Keep a shared scale, as if the props belong in one kit. Use only Blender's built-in Python API (bpy). Do not download add-ons or models.
+
+What you must do
+1. Start from an empty Blender file. Delete the default cube, light, and camera, then build the full scene in one Python script.
+2. Run Blender in background mode and render a preview PNG. Make the script save the image as preview.png. Use a command of this form: blender --background --python scene.py
+3. Look at the preview PNG. Check the lantern glass, the compass marks, and the focus falling off across the table.
+4. Keep improving the script, and render again after each change. Stop when the materials look handled, not freshly spawned.
+5. Reply with the final script, the exact background-mode command you ran, and a short note of what you changed after looking at each render.</pre>
+          </article>
+
+          <article class="example">
+            <div class="example-top">
+              <h3>Habitat corridor</h3>
+              <button class="btn btn-ghost" type="button" data-copy-target="ex-6" data-label="Copy" aria-label="Copy habitat corridor prompt">Copy</button>
+            </div>
+            <p class="tags">Architecture · Sci-fi · Fly-through · Extra high</p>
+            <p class="summary">A curved orbital corridor and a viewport onto a blue planet.</p>
+            <pre class="example-prompt" id="ex-6">You are GPT-6.3 Astra. Write one Blender Python script that builds the whole scene below from an empty file. Then run Blender in background mode, render a preview PNG, look at that render, and keep improving the script until the image matches this brief.
+
+Scene brief
+- Scene type: Architecture
+- Subject: A curved habitat corridor in orbit. Ribbed metal walls, a handrail, a strip of warm practical lights, and a tall viewport onto a blue planet. No people.
+- Visual style: Sci-fi
+- Camera: Fly-through moving forward through the corridor. Render the preview at the moment the planet fills the viewport. Keep the path in the file.
+- Detail level: Extra high
+
+How to build it
+Repeat coherent wall modules along the curve. Add panel seams, a little scuffing, and a few emissive light strips. Mix metal and glass. Do not cover every surface in random greebles. Use only Blender's built-in Python API (bpy). Do not download add-ons or models.
+
+What you must do
+1. Start from an empty Blender file. Delete the default cube, light, and camera, then build the full scene in one Python script.
+2. Run Blender in background mode and render a preview PNG. Make the script save the image as preview.png. Use a command of this form: blender --background --python scene.py
+3. Look at the preview PNG. Check that the corridor curves, the planet sits in the viewport, and the frame belongs to the camera path.
+4. Keep improving the script, and render again after each change. Stop when the corridor feels built, lit, and walkable.
+5. Reply with the final script, the exact background-mode command you ran, and a short note of what you changed after looking at each render.</pre>
+          </article>
+
+          <article class="example">
+            <div class="example-top">
+              <h3>Street musician under an awning</h3>
+              <button class="btn btn-ghost" type="button" data-copy-target="ex-7" data-label="Copy" aria-label="Copy street musician prompt">Copy</button>
+            </div>
+            <p class="tags">Character · Stylized · Wide establishing shot · Simple</p>
+            <p class="summary">A lute player, a stool, and one cloth awning against a plain wall.</p>
+            <pre class="example-prompt" id="ex-7">You are GPT-6.3 Astra. Write one Blender Python script that builds the whole scene below from an empty file. Then run Blender in background mode, render a preview PNG, look at that render, and keep improving the script until the image matches this brief.
+
+Scene brief
+- Scene type: Character
+- Subject: A street musician with a lute, seated on a low stool, under one cloth awning against a plain wall. Friendly pose, exaggerated silhouette, a three-color costume.
+- Visual style: Stylized
+- Camera: Wide establishing shot, with the figure, stool, and awning all in frame
+- Detail level: Simple
+
+How to build it
+Keep the forms simple and bold. Leave a little air around the group. Use toon or painterly materials. Do not chase realistic skin or a crowded street. Use only Blender's built-in Python API (bpy). Do not download add-ons or models.
+
+What you must do
+1. Start from an empty Blender file. Delete the default cube, light, and camera, then build the full scene in one Python script.
+2. Run Blender in background mode and render a preview PNG. Make the script save the image as preview.png. Use a command of this form: blender --background --python scene.py
+3. Look at the preview PNG. Check that the musician, stool, and awning all fit in frame, and that the shapes stay simple.
+4. Keep improving the script, and render again after each change. Stop when the silhouette reads at a glance.
+5. Reply with the final script, the exact background-mode command you ran, and a short note of what you changed after looking at each render.</pre>
+          </article>
+
+          <article class="example">
+            <div class="example-top">
+              <h3>Shuttle nose on the pad</h3>
+              <button class="btn btn-ghost" type="button" data-copy-target="ex-8" data-label="Copy" aria-label="Copy shuttle nose prompt">Copy</button>
+            </div>
+            <p class="tags">Vehicle · Sci-fi · Close-up · Detailed</p>
+            <p class="summary">Canopy glass, a nose seam, and one cyan status light.</p>
+            <pre class="example-prompt" id="ex-8">You are GPT-6.3 Astra. Write one Blender Python script that builds the whole scene below from an empty file. Then run Blender in background mode, render a preview PNG, look at that render, and keep improving the script until the image matches this brief.
+
+Scene brief
+- Scene type: Vehicle
+- Subject: The nose and cockpit canopy of a small orbital shuttle on a dark pad. Panel lines, a frosted canopy, and one cyan status light.
+- Visual style: Sci-fi
+- Camera: Close-up on the canopy frame and the nose seam. The rest of the hull may fall out of frame.
+- Detail level: Detailed
+
+How to build it
+This is a close-up, not a full-vehicle beauty shot. Fill the frame with the canopy frame and the nose seam. Use metal and glass, a controlled rim light, and the single cyan light as the accent. Keep the panel language consistent. Use only Blender's built-in Python API (bpy). Do not download add-ons or models.
+
+What you must do
+1. Start from an empty Blender file. Delete the default cube, light, and camera, then build the full scene in one Python script.
+2. Run Blender in background mode and render a preview PNG. Make the script save the image as preview.png. Use a command of this form: blender --background --python scene.py
+3. Look at the preview PNG. Check the canopy, the nose seam, and that the framing stays a close-up.
+4. Keep improving the script, and render again after each change. Stop when the materials and the light feel intentional.
+5. Reply with the final script, the exact background-mode command you ran, and a short note of what you changed after looking at each render.</pre>
           </article>
         </div>
-        <div class="callout">
-          <p>手册里对第三方工具花费的估计大约是 150–200 元人民币，主要用于编程助手会员和网络环境；数据接口和笔记工具另有小额费用。那是工具方的花费，不是本订阅的价格。实际价格以工具方当时的标价为准。</p>
+      </section>
+
+      <section class="section callout" id="threejs" aria-labelledby="threejs-heading">
+        <h2 id="threejs-heading">Astra 6.3 Three.js prompt</h2>
+        <p>This page writes Blender prompts. If you want a browser scene instead, copy any prompt and add this sentence at the end: "Build the same scene in Three.js, as one HTML file I can open locally, instead of a Blender script."</p>
+      </section>
+
+      <section class="section" id="faq" aria-labelledby="faq-heading">
+        <h2 id="faq-heading">Questions</h2>
+        <div class="faq-item">
+          <h3>What does this page do?</h3>
+          <p>This page builds an English prompt from the scene, style, camera, and detail you pick. You copy it and paste it into GPT-6.3 Astra. Astra is the model that writes the Blender script. The sentences come from a template stored in this page. Nothing is sent to a server.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does this site run Blender?</h3>
+          <p>No. It does not open Blender, render an image, or install anything. Generate only fills in the prompt. Blender runs later, on your own computer, if you use the steps written in the prompt.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What is GPT-6.3 Astra?</h3>
+          <p>GPT-6.3 Astra is an OpenAI model. This site does not call OpenAI, and it does not ask for an API key. You paste the prompt into Astra yourself.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is this an official OpenAI site?</h3>
+          <p>No. This site is unofficial and is not affiliated with OpenAI. It is not affiliated with the Blender project either. The names are used so you know where the prompt is meant to be pasted.</p>
         </div>
       </section>
+    </div>
+  </main>
 
-      <section class="block" id="use">
-        <h2>买来之后怎么用</h2>
-        <p class="intro">第一次打开这个网站，不需要注册或输入密码。下面三步就是这件产品的用法。</p>
-        <ol class="steps">
-          <li>
-            <span class="num">01</span>
-            <h3>按月订阅</h3>
-            <p>只有「AI 自媒体手册月度订阅」这一个计划。价格是 USD 9.90（9.90 美元）每月，按月自动续费，直到取消。支付接入之后，在支付页面完成本月订阅。</p>
-          </li>
-          <li>
-            <span class="num">02</span>
-            <h3>获得阅读权限</h3>
-            <p>付款确认后，向你本人提供这个计费月的手册阅读方式。课文、提示词全文和课程视频不放在本介绍站上，本站也没有登录框。</p>
-          </li>
-          <li>
-            <span class="num">03</span>
-            <h3>按关卡自己做</h3>
-            <p>从关卡 0 读到关卡 5。每一步用你自己的文案、素材和实测。手册里的参考节奏大约三周，可以按你的时间调整。关卡 6 按需再做。</p>
-          </li>
-        </ol>
-      </section>
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Unofficial fan tool. Not affiliated with OpenAI or the Blender project. <a href="#generator">Back to the generator</a></p>
+    </div>
+  </footer>
 
-      <section class="block" id="contents">
-        <h2>手册覆盖哪些关卡</h2>
-        <p class="intro">下面是目录级别的说明，用来让你知道这本书写到哪里。这里没有课文，也没有提示词全文。</p>
-        <ol class="gates">
-          <li>
-            <span class="gate-id">引言</span>
-            <div>
-              <h3>怎么使用这本手册</h3>
-              <p>说明阅读顺序，以及这本手帐和官方课程、课程视频的差别。</p>
-            </div>
-          </li>
-          <li>
-            <span class="gate-id">关卡 0</span>
-            <div>
-              <h3>准备</h3>
-              <p>让小红书账号和这一期要用的工具处于可用状态。</p>
-            </div>
-          </li>
-          <li>
-            <span class="gate-id">关卡 1</span>
-            <div>
-              <h3>对标与起号</h3>
-              <p>记录对标，确定方向和主页包装，发互动笔记，定下第一条视频计划。</p>
-            </div>
-          </li>
-          <li>
-            <span class="gate-id">关卡 2</span>
-            <div>
-              <h3>第一条视频</h3>
-              <p>写脚本、准备素材、完成剪辑，并发布一条起号视频。</p>
-            </div>
-          </li>
-          <li>
-            <span class="gate-id">关卡 3</span>
-            <div>
-              <h3>批量与复盘</h3>
-              <p>扩展选题，完成封面、标题和正文，做一次对标复盘，并按复盘改一版。</p>
-            </div>
-          </li>
-          <li>
-            <span class="gate-id">关卡 4</span>
-            <div>
-              <h3>商单样片</h3>
-              <p>看懂软件测评或商单样片，完成一条可以给品牌看的样片。</p>
-            </div>
-          </li>
-          <li>
-            <span class="gate-id">关卡 5</span>
-            <div>
-              <h3>两个库</h3>
-              <p>搭建素材库和选题库，并走通一次从参考素材到自己选题的过程。</p>
-            </div>
-          </li>
-          <li>
-            <span class="gate-id">关卡 6</span>
-            <div>
-              <h3>进阶，可选</h3>
-              <p>按自己的短板练习拍摄，或了解商单合作。这一关可以不做。</p>
-            </div>
-          </li>
-        </ol>
-      </section>
-
-      <section class="block" id="practice">
-        <h2>第一阶段要亲手完成的练习</h2>
-        <p class="intro">手册把下面四件事当作第一阶段的练习成果。它们是你要交出来的作业，不是对播放量、粉丝数、商单或收入的承诺。</p>
-        <ul class="checklist">
-          <li>至少 10 条 AI 起号视频。</li>
-          <li>1 条软件测评或商单样片。</li>
-          <li>一套可以拿给品牌看的起步作品。</li>
-          <li>自己搭好的素材库和选题库。</li>
-        </ul>
-        <p class="quiet-note">手册里的做法包括：先做出第一条，再批量、持续发；每发 3 到 5 条看一次数据，再调整选题、开头和表达；商单类内容围绕具体场景，用真实操作和结果来讲。</p>
-      </section>
-
-      <section class="block" id="price">
-        <h2>价格</h2>
-        <div class="price-hero">
-          <p class="amount">USD 9.90<small>9.90 美元 / 月 · 只有这一个计划</small></p>
-          <a class="button" href="pricing.html">打开价格页</a>
-        </div>
-        <p>计划名称是「AI 自媒体手册月度订阅」。价格为 USD 9.90（9.90 美元）每月，按月自动续费，直到取消。取消后不再扣后续月份的费用。按月支付买到的是该计费月内的阅读权限，不是每月一门新课。</p>
-      </section>
-
-      <section class="block" id="support">
-        <h2>客服</h2>
-        <p>取消、退款和阅读权限问题，都通过下面的客服邮箱处理。</p>
-        <p class="email-slot">
-          <span class="label">客服邮箱</span>
-          <span class="value"><a href="mailto:support@longlongagi.xyz">support@longlongagi.xyz</a></span>
-        </p>
-        <p class="quiet-note">价格不需要通过客服询问。完整价格、计费周期和包含内容在<a href="pricing.html">价格页</a>。</p>
-      </section>
-    </main>
-
-    <footer class="site-footer">
-      <div class="footer-grid">
-        <div>
-          <h2>AI 自媒体手册</h2>
-          <p>运营方：龙龙。数字手册，月度订阅，USD 9.90 / 月。</p>
-          <p>本介绍站公开可读，没有登录，也没有密码。</p>
-        </div>
-        <div>
-          <h2>条款</h2>
-          <p><a href="terms.html">服务条款</a></p>
-          <p><a href="privacy.html">隐私政策</a></p>
-          <p><a href="pricing.html">价格</a></p>
-        </div>
-        <div>
-          <h2>客服</h2>
-          <p class="footer-email">客服邮箱：<a href="mailto:support@longlongagi.xyz">support@longlongagi.xyz</a></p>
-        </div>
-      </div>
-      <p class="legal-line">「小红书」「生财有术」属于各自权利人。本站与它们没有隶属、赞助或官方合作关系。最后更新：2026年12月14日。</p>
-    </footer>
-  </div>
+  <script src="js/app.js"></script>
 </body>
 </html>
