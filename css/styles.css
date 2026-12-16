@@ -662,7 +662,6 @@ legend,
 }
 
 .membership-pending,
-.membership-note,
 .example-gated {
   padding: 0.8rem 0.9rem;
   border-radius: 12px;
@@ -674,12 +673,23 @@ legend,
   margin: 0 0 0.85rem;
 }
 
-.btn-membership {
+a.btn-membership {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: auto;
   min-width: min(100%, 22rem);
+  text-align: center;
+  text-decoration: none;
+  color: var(--cream);
+  cursor: pointer;
 }
 
-.membership-note,
+a.btn-membership:hover {
+  color: var(--cream);
+  background: var(--forest-2);
+}
+
 .example-gated {
   margin: 0.85rem 0 0;
 }

@@ -237,8 +237,6 @@
     var freeUsesExamples = document.getElementById("free-uses-examples");
     var membership = document.getElementById("membership");
     var membershipHeading = document.getElementById("membership-heading");
-    var membershipNote = document.getElementById("membership-note");
-    var membershipStart = document.getElementById("membership-start");
     var generateButton = form.querySelector("button[type='submit']");
     var lastSignature = "";
     var lastCopiedButton = null;
@@ -351,7 +349,7 @@
         if (!gateNote) {
           gateNote = document.createElement("p");
           gateNote.className = "example-gated";
-          gateNote.textContent = "Copying this example needs a monthly membership of $1 USD per month. Checkout is not available yet, so this prompt stays closed.";
+          gateNote.textContent = "Copying this example needs a monthly membership of $1 USD per month. This page cannot yet confirm a payment, so this prompt stays closed.";
           pre.insertAdjacentElement("afterend", gateNote);
         }
         gateNote.hidden = !gated;
@@ -367,7 +365,7 @@
 
     function showBlocked(fromGenerator) {
       renderUsage();
-      var message = "Your 3 free uses are gone. A monthly membership of $1 USD per month is required to continue. Checkout is not connected, so this stays locked.";
+      var message = "Your 3 free uses are gone. A monthly membership of $1 USD per month is required to continue. This page cannot yet confirm a payment, so more uses stay locked.";
       if (fromGenerator) showGeneratorNote(message, true);
       announce(message);
       if (!membership || !membershipHeading) return;
@@ -548,13 +546,6 @@
         });
       });
     });
-
-    if (membershipStart) {
-      membershipStart.addEventListener("click", function () {
-        if (membershipNote) membershipNote.hidden = false;
-        announce("Checkout is not connected. Nothing was charged, and no uses were added.");
-      });
-    }
 
     showPreviewOrLock();
     renderUsage();
