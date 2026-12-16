@@ -1,5 +1,10 @@
 /* Fills a Blender prompt from the options on the page.
-   Everything stays in the browser. This file does not call a server. */
+   Everything stays in the browser. This file does not call a server.
+
+   Free uses live in localStorage under longlongagi.astra.freeUses.v1.
+   That counter is not secure: the visitor can clear it. A stored id is
+   one prompt this browser has already obtained. Obtaining it again
+   does not add another use, and nothing here can mark a membership paid. */
 (function () {
   "use strict";
 
@@ -145,6 +150,80 @@
     return;
   }
 
+  var FREE_LIMIT = 3;
+  var STORAGE_KEY = "longlongagi.astra.freeUses.v1";
+  var PLACEHOLDER_TEXT = "Press Generate to write your prompt.";
+  var LOCKED_TEXT = "Your 3 free uses are gone. A monthly membership of $1 USD per month is required before a new prompt can be written here.";
+  var memoryIds = null;
+
+  function readIds() {
+    if (memoryIds) return memoryIds.slice();
+    try {
+      var raw = window.localStorage.getItem(STORAGE_KEY);
+      if (!raw) return [];
+      var parsed = JSON.parse(raw);
+      if (!parsed || !Array.isArray(parsed.ids)) return [];
+      var seen = {};
+      var ids = [];
+      for (var i = 0; i < parsed.ids.length; i++) {
+        var id = parsed.ids[i];
+        if (typeof id !== "string" || !id || seen[id]) continue;
+        seen[id] = true;
+        ids.push(id);
+        if (ids.length >= FREE_LIMIT) break;
+      }
+      return ids;
+    } catch (error) {
+      memoryIds = [];
+      return [];
+    }
+  }
+
+  function writeIds(ids) {
+    if (memoryIds) {
+      memoryIds = ids.slice();
+      return;
+    }
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ v: 1, ids: ids }));
+    } catch (error) {
+      memoryIds = ids.slice();
+    }
+  }
+
+  function owns(id) {
+    return !!id && readIds().indexOf(id) !== -1;
+  }
+
+  function usesLeft() {
+    return Math.max(0, FREE_LIMIT - readIds().length);
+  }
+
+  function take(id) {
+    var ids = readIds();
+    if (ids.indexOf(id) !== -1) return "already";
+    if (ids.length >= FREE_LIMIT) return "blocked";
+    ids.push(id);
+    writeIds(ids);
+    return "taken";
+  }
+
+  function refund(id) {
+    var ids = readIds().filter(function (item) {
+      return item !== id;
+    });
+    writeIds(ids);
+  }
+
+  function usesSentence() {
+    var left = usesLeft();
+    if (left === 0) {
+      return "You have no free uses left. A monthly membership of $1 USD per month is required to continue.";
+    }
+    if (left === 1) return "You have 1 free use left.";
+    return "You have " + left + " free uses left.";
+  }
+
   function init() {
     var form = document.getElementById("prompt-form");
     var output = document.getElementById("prompt-output");
@@ -154,8 +233,16 @@
     var live = document.getElementById("copy-status");
     if (!form || !output) return;
 
+    var freeUses = document.getElementById("free-uses");
+    var freeUsesExamples = document.getElementById("free-uses-examples");
+    var membership = document.getElementById("membership");
+    var membershipHeading = document.getElementById("membership-heading");
+    var membershipNote = document.getElementById("membership-note");
+    var membershipStart = document.getElementById("membership-start");
+    var generateButton = form.querySelector("button[type='submit']");
     var lastSignature = "";
     var lastCopiedButton = null;
+    var copyBusy = false;
 
     function readOptions() {
       return {
@@ -213,6 +300,82 @@
       lastCopiedButton = button;
     }
 
+    function markLocked(button) {
+      if (lastCopiedButton && lastCopiedButton !== button) resetButton(lastCopiedButton);
+      button.textContent = "Needs membership";
+      button.classList.remove("is-copied");
+      button.classList.add("is-failed");
+      lastCopiedButton = button;
+    }
+
+    function promptIdFor(text) {
+      var built = buildPrompt(readOptions()).trim();
+      if (text === built) return "gen:" + signature(readOptions());
+      return "text:" + text;
+    }
+
+    function isPromptText(text) {
+      return !!text && text !== PLACEHOLDER_TEXT && text !== LOCKED_TEXT;
+    }
+
+    function renderUsage() {
+      var sentence = usesSentence();
+      var left = usesLeft();
+      if (freeUses) {
+        freeUses.textContent = sentence;
+        freeUses.classList.toggle("is-empty", left === 0);
+      }
+      if (freeUsesExamples) {
+        freeUsesExamples.textContent = sentence;
+        freeUsesExamples.classList.toggle("is-empty", left === 0);
+      }
+      if (membership) membership.hidden = left !== 0;
+
+      var outputText = output.value.trim();
+      var outputId = isPromptText(outputText) ? promptIdFor(outputText) : "";
+      document.querySelectorAll("[data-copy-target]").forEach(function (button) {
+        var target = button.getAttribute("data-copy-target");
+        var id = button.id === "copy-prompt" ? outputId : "ex:" + target;
+        var gated = left === 0 && !owns(id);
+        button.classList.toggle("is-locked", gated);
+        button.setAttribute("aria-disabled", gated ? "true" : "false");
+      });
+
+      document.querySelectorAll(".example").forEach(function (article) {
+        var pre = article.querySelector(".example-prompt");
+        if (!pre || !pre.id) return;
+        var gated = left === 0 && !owns("ex:" + pre.id);
+        article.classList.toggle("is-gated", gated);
+        pre.hidden = gated;
+        var gateNote = article.querySelector(".example-gated");
+        if (!gateNote) {
+          gateNote = document.createElement("p");
+          gateNote.className = "example-gated";
+          gateNote.textContent = "Copying this example needs a monthly membership of $1 USD per month. Checkout is not available yet, so this prompt stays closed.";
+          pre.insertAdjacentElement("afterend", gateNote);
+        }
+        gateNote.hidden = !gated;
+      });
+
+      if (generateButton) {
+        var generateLocked = left === 0 && !owns("gen:" + signature(readOptions()));
+        generateButton.textContent = generateLocked ? "Membership required" : "Generate";
+        generateButton.classList.toggle("is-locked", generateLocked);
+        generateButton.setAttribute("aria-disabled", generateLocked ? "true" : "false");
+      }
+    }
+
+    function showBlocked(fromGenerator) {
+      renderUsage();
+      var message = "Your 3 free uses are gone. A monthly membership of $1 USD per month is required to continue. Checkout is not connected, so this stays locked.";
+      if (fromGenerator) showGeneratorNote(message, true);
+      announce(message);
+      if (!membership || !membershipHeading) return;
+      membership.hidden = false;
+      membershipHeading.focus({ preventScroll: true });
+      membership.scrollIntoView({ block: "nearest" });
+    }
+
     function fallbackCopy(text) {
       return new Promise(function (resolve, reject) {
         var area = document.createElement("textarea");
@@ -261,26 +424,52 @@
       selection.addRange(range);
     }
 
-    function generate() {
-      var options = readOptions();
-      var prompt = buildPrompt(options);
+    function writePrompt(prompt) {
+      output.readOnly = false;
       output.value = prompt;
       if (wordCount) wordCount.textContent = wordLabel(prompt);
-      lastSignature = signature(options);
+      lastSignature = signature(readOptions());
       if (stale) stale.hidden = true;
       hideGeneratorNote();
       if (lastCopiedButton && lastCopiedButton.id === "copy-prompt") resetButton(lastCopiedButton);
     }
 
+    function writeLocked() {
+      output.readOnly = true;
+      output.value = LOCKED_TEXT;
+      if (wordCount) wordCount.textContent = "Monthly membership required";
+      lastSignature = "";
+      if (stale) stale.hidden = true;
+      hideGeneratorNote();
+    }
+
+    function showPreviewOrLock() {
+      var id = "gen:" + signature(readOptions());
+      if (owns(id) || usesLeft() > 0) writePrompt(buildPrompt(readOptions()));
+      else writeLocked();
+    }
+
+    function generateFromUser() {
+      var id = "gen:" + signature(readOptions());
+      if (take(id) === "blocked") {
+        showBlocked(true);
+        return false;
+      }
+      writePrompt(buildPrompt(readOptions()));
+      renderUsage();
+      return true;
+    }
+
     function onOptionsEdited() {
       if (!lastSignature || !stale) return;
       stale.hidden = signature(readOptions()) === lastSignature;
+      renderUsage();
     }
 
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      generate();
-      if (window.matchMedia("(max-width: 979px)").matches) {
+      var wrote = generateFromUser();
+      if (wrote && window.matchMedia("(max-width: 979px)").matches) {
         output.scrollIntoView({ block: "start" });
       }
     });
@@ -294,44 +483,81 @@
         if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
           event.preventDefault();
           if (typeof form.requestSubmit === "function") form.requestSubmit();
-          else generate();
+          else generateFromUser();
         }
       });
     }
 
     output.addEventListener("input", function () {
       hideGeneratorNote();
-      if (wordCount) wordCount.textContent = wordLabel(output.value);
+      if (wordCount && !output.readOnly) wordCount.textContent = wordLabel(output.value);
       if (lastCopiedButton && lastCopiedButton.id === "copy-prompt") resetButton(lastCopiedButton);
+      renderUsage();
     });
 
     document.querySelectorAll("[data-copy-target]").forEach(function (button) {
       button.addEventListener("click", function () {
+        if (copyBusy) return;
         var source = document.getElementById(button.getAttribute("data-copy-target"));
         var text = textFrom(source).trim();
         var isGenerator = button.id === "copy-prompt";
-        if (!text) {
+        if (!isPromptText(text)) {
+          if (text === LOCKED_TEXT || (isGenerator && usesLeft() === 0)) {
+            markLocked(button);
+            showBlocked(isGenerator);
+            return;
+          }
           markButton(button, false);
           if (isGenerator) showGeneratorNote("Generate a prompt first.", true);
           announce("Generate a prompt first.");
           return;
         }
+        var id = isGenerator ? promptIdFor(text) : "ex:" + button.getAttribute("data-copy-target");
+        if (!owns(id) && usesLeft() === 0) {
+          markLocked(button);
+          showBlocked(isGenerator);
+          return;
+        }
+        var chargedNow = false;
+        if (!owns(id)) {
+          var result = take(id);
+          if (result === "blocked") {
+            markLocked(button);
+            showBlocked(isGenerator);
+            return;
+          }
+          chargedNow = result === "taken";
+        }
+        copyBusy = true;
         copyText(text).then(function () {
+          copyBusy = false;
           markButton(button, true);
           if (isGenerator) showGeneratorNote("Copied. Paste it into GPT-6.3 Astra.", false);
           else hideGeneratorNote();
           announce(isGenerator ? "Copied the generated prompt." : "Copied the example prompt.");
+          renderUsage();
         }).catch(function () {
+          copyBusy = false;
+          if (chargedNow) refund(id);
           markButton(button, false);
           selectSource(source);
           var message = "Could not copy automatically. The prompt is selected. Press Ctrl+C, or Cmd+C on a Mac.";
           if (isGenerator) showGeneratorNote(message, true);
           announce(message);
+          renderUsage();
         });
       });
     });
 
-    generate();
+    if (membershipStart) {
+      membershipStart.addEventListener("click", function () {
+        if (membershipNote) membershipNote.hidden = false;
+        announce("Checkout is not connected. Nothing was charged, and no uses were added.");
+      });
+    }
+
+    showPreviewOrLock();
+    renderUsage();
   }
 
   if (document.readyState === "loading") {
