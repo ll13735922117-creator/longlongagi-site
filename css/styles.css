@@ -376,6 +376,39 @@ legend,
   font-size: 0.92rem;
 }
 
+.idea-short {
+  min-height: 4.5rem;
+}
+
+.option-summary {
+  margin: 0.15rem 0 0.75rem;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+code {
+  font-family: ui-monospace, "Cascadia Code", "Source Code Pro", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+p code,
+li code,
+.howto code,
+.setup-card code {
+  overflow-wrap: break-word;
+}
+
+.command {
+  display: block;
+  margin: 0.55rem 0 0.75rem;
+  padding: 0.55rem 0.7rem;
+  overflow-x: auto;
+  border-radius: 8px;
+  background: #f6f1e8;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+
 .btn {
   border: 1px solid transparent;
   font-weight: 600;
@@ -477,6 +510,7 @@ legend,
   color: var(--ink);
   font-size: 1rem;
   line-height: 1.55;
+  overflow-wrap: anywhere;
   resize: vertical;
 }
 
@@ -514,9 +548,16 @@ legend,
 
 .example-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: flex-start;
   justify-content: space-between;
   gap: 0.75rem;
+}
+
+.example-top > p {
+  flex: 1 1 12rem;
+  min-width: 0;
+  margin: 0;
 }
 
 .example h3 {
@@ -544,10 +585,124 @@ legend,
   border-radius: 12px;
   background: #f6f1e8;
   white-space: pre-wrap;
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
   font-family: var(--sans);
   font-size: 0.95rem;
   line-height: 1.5;
+}
+
+.kicker {
+  display: inline;
+  margin-right: 0.35rem;
+  color: var(--copper);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.purpose {
+  margin: 0.45rem 0 0;
+}
+
+.example-follow {
+  margin-top: 0.9rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+
+.example-follow h4,
+.setup-card h4 {
+  flex: 1;
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.howto {
+  list-style: none;
+  max-width: 46rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+  counter-reset: how;
+}
+
+.howto li {
+  margin: 0;
+  padding: 0.9rem 1rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: var(--shadow);
+  counter-increment: how;
+}
+
+.howto h3 {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin: 0 0 0.35rem;
+  font-size: 1.22rem;
+}
+
+.howto h3::before {
+  content: counter(how);
+  display: grid;
+  place-items: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 50%;
+  background: var(--forest);
+  color: var(--cream);
+  font-family: var(--sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  flex: none;
+}
+
+.setups {
+  max-width: 62rem;
+  margin-top: 1.6rem;
+}
+
+.setups > h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1.45rem;
+}
+
+.setup-grid,
+.follow-grid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.setup-card,
+.follow-card {
+  min-width: 0;
+  padding: 1rem 1.05rem 1.1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.follow-card h3 {
+  flex: 1;
+  margin: 0;
+  font-size: 1.2rem;
+  font-weight: 560;
+}
+
+.output-bar > div {
+  min-width: 0;
+  flex: 1;
 }
 
 .callout {
@@ -606,10 +761,6 @@ legend,
   font-size: 0.95rem;
 }
 
-.usage-examples {
-  margin-top: 0.85rem;
-}
-
 .membership {
   margin-top: 1.1rem;
   padding: 1.15rem 1.2rem 1.25rem;
@@ -661,13 +812,6 @@ legend,
   color: var(--muted);
 }
 
-.example-gated {
-  padding: 0.8rem 0.9rem;
-  border-radius: 12px;
-  background: var(--warn-bg);
-  color: #6d2a16;
-}
-
 .membership-form {
   margin-top: 1rem;
 }
@@ -716,20 +860,14 @@ a.btn-membership:hover {
   background: var(--forest-2);
 }
 
-.example-gated {
-  margin: 0.85rem 0 0;
-}
-
 .btn.is-locked {
   opacity: 0.72;
 }
 
-.example.is-gated .example-prompt {
-  display: none;
-}
-
 @media (min-width: 800px) {
-  .example-grid {
+  .example-grid,
+  .follow-grid,
+  .setup-grid {
     grid-template-columns: 1fr 1fr;
   }
 }
