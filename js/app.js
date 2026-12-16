@@ -4,7 +4,9 @@
    Free uses live in localStorage under longlongagi.astra.freeUses.v1.
    That counter is not secure: the visitor can clear it. A stored id is
    one prompt this browser has already obtained. Obtaining it again
-   does not add another use, and nothing here can mark a membership paid. */
+   does not add another use. A membership unlock is saved in this
+   browser only after the membership server says the email is current,
+   and it is checked again later. Editing that saved value is a bypass. */
 (function () {
   "use strict";
 
@@ -152,6 +154,9 @@
 
   var FREE_LIMIT = 3;
   var STORAGE_KEY = "longlongagi.astra.freeUses.v1";
+  var MEMBER_KEY = "longlongagi.astra.membership.v1";
+  var RECHECK_AFTER_MS = 12 * 60 * 60 * 1000;
+  var MAX_MEMBER_AGE_MS = 24 * 60 * 60 * 1000;
   var PLACEHOLDER_TEXT = "Press Generate to write your prompt.";
   var LOCKED_TEXT = "Your 3 free uses are gone. A monthly membership of $1 USD per month is required before a new prompt can be written here.";
   var memoryIds = null;
@@ -215,13 +220,77 @@
     writeIds(ids);
   }
 
+  function apiBase() {
+    var value = typeof window.ASTRA_MEMBERSHIP_API === "string" ? window.ASTRA_MEMBERSHIP_API.trim() : "";
+    if (!value) return "";
+    return value.replace(/\/+$/, "");
+  }
+
+  function readMemberRecord() {
+    try {
+      var parsed = JSON.parse(window.localStorage.getItem(MEMBER_KEY) || "null");
+      if (!parsed || parsed.v !== 1 || parsed.member !== true) return null;
+      if (typeof parsed.email !== "string" || typeof parsed.checkedAt !== "number") return null;
+      return parsed;
+    } catch (error) {
+      return null;
+    }
+  }
+
+  function isMember() {
+    var record = readMemberRecord();
+    if (!record || !apiBase()) return false;
+    return Date.now() - record.checkedAt <= MAX_MEMBER_AGE_MS;
+  }
+
+  function saveMember(email) {
+    try {
+      window.localStorage.setItem(MEMBER_KEY, JSON.stringify({
+        v: 1,
+        member: true,
+        email: String(email || "").trim().toLowerCase(),
+        checkedAt: Date.now()
+      }));
+    } catch (error) {
+      return;
+    }
+  }
+
+  function clearMember() {
+    try {
+      window.localStorage.removeItem(MEMBER_KEY);
+    } catch (error) {
+      return;
+    }
+  }
+
   function usesSentence() {
+    if (isMember()) return "Membership is active in this browser.";
     var left = usesLeft();
     if (left === 0) {
       return "You have no free uses left. A monthly membership of $1 USD per month is required to continue.";
     }
     if (left === 1) return "You have 1 free use left.";
     return "You have " + left + " free uses left.";
+  }
+
+  function askServer(email) {
+    var base = apiBase();
+    if (!base) return Promise.resolve({ state: "unconfigured" });
+    return fetch(base + "/v1/membership", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email: email })
+    }).then(function (response) {
+      if (!response.ok) return { state: "error" };
+      return response.json().then(function (body) {
+        if (body && body.member === true && !body.error) return { state: "member" };
+        if (body && body.member === false && !body.error) return { state: "no" };
+        return { state: "error" };
+      });
+    }).catch(function () {
+      return { state: "error" };
+    });
   }
 
   function init() {
@@ -319,22 +388,24 @@
     function renderUsage() {
       var sentence = usesSentence();
       var left = usesLeft();
+      var member = isMember();
+      var blocked = left === 0 && !member;
       if (freeUses) {
         freeUses.textContent = sentence;
-        freeUses.classList.toggle("is-empty", left === 0);
+        freeUses.classList.toggle("is-empty", blocked);
       }
       if (freeUsesExamples) {
         freeUsesExamples.textContent = sentence;
-        freeUsesExamples.classList.toggle("is-empty", left === 0);
+        freeUsesExamples.classList.toggle("is-empty", blocked);
       }
-      if (membership) membership.hidden = left !== 0;
+      if (membership) membership.hidden = !blocked;
 
       var outputText = output.value.trim();
       var outputId = isPromptText(outputText) ? promptIdFor(outputText) : "";
       document.querySelectorAll("[data-copy-target]").forEach(function (button) {
         var target = button.getAttribute("data-copy-target");
         var id = button.id === "copy-prompt" ? outputId : "ex:" + target;
-        var gated = left === 0 && !owns(id);
+        var gated = blocked && !owns(id);
         button.classList.toggle("is-locked", gated);
         button.setAttribute("aria-disabled", gated ? "true" : "false");
       });
@@ -342,21 +413,21 @@
       document.querySelectorAll(".example").forEach(function (article) {
         var pre = article.querySelector(".example-prompt");
         if (!pre || !pre.id) return;
-        var gated = left === 0 && !owns("ex:" + pre.id);
+        var gated = blocked && !owns("ex:" + pre.id);
         article.classList.toggle("is-gated", gated);
         pre.hidden = gated;
         var gateNote = article.querySelector(".example-gated");
         if (!gateNote) {
           gateNote = document.createElement("p");
           gateNote.className = "example-gated";
-          gateNote.textContent = "Copying this example needs a monthly membership of $1 USD per month. This page cannot yet confirm a payment, so this prompt stays closed.";
+          gateNote.textContent = "Copying this example needs a monthly membership of $1 USD per month. Enter the email from your Waffo payment in the membership panel.";
           pre.insertAdjacentElement("afterend", gateNote);
         }
         gateNote.hidden = !gated;
       });
 
       if (generateButton) {
-        var generateLocked = left === 0 && !owns("gen:" + signature(readOptions()));
+        var generateLocked = blocked && !owns("gen:" + signature(readOptions()));
         generateButton.textContent = generateLocked ? "Membership required" : "Generate";
         generateButton.classList.toggle("is-locked", generateLocked);
         generateButton.setAttribute("aria-disabled", generateLocked ? "true" : "false");
@@ -365,7 +436,7 @@
 
     function showBlocked(fromGenerator) {
       renderUsage();
-      var message = "Your 3 free uses are gone. A monthly membership of $1 USD per month is required to continue. This page cannot yet confirm a payment, so more uses stay locked.";
+      var message = "Your 3 free uses are gone. A monthly membership of $1 USD per month is required to continue.";
       if (fromGenerator) showGeneratorNote(message, true);
       announce(message);
       if (!membership || !membershipHeading) return;
@@ -443,13 +514,23 @@
 
     function showPreviewOrLock() {
       var id = "gen:" + signature(readOptions());
-      if (owns(id) || usesLeft() > 0) writePrompt(buildPrompt(readOptions()));
+      if (owns(id) || usesLeft() > 0 || isMember()) writePrompt(buildPrompt(readOptions()));
       else writeLocked();
+    }
+
+    function syncPromptAccess() {
+      var id = "gen:" + signature(readOptions());
+      var open = owns(id) || usesLeft() > 0 || isMember();
+      if (open) {
+        if (output.readOnly || output.value === LOCKED_TEXT) writePrompt(buildPrompt(readOptions()));
+        return;
+      }
+      if (output.value !== LOCKED_TEXT) writeLocked();
     }
 
     function generateFromUser() {
       var id = "gen:" + signature(readOptions());
-      if (take(id) === "blocked") {
+      if (!owns(id) && !isMember() && take(id) === "blocked") {
         showBlocked(true);
         return false;
       }
@@ -464,12 +545,32 @@
       renderUsage();
     }
 
+    function withFreshMembership() {
+      var record = readMemberRecord();
+      if (!record || !apiBase()) return Promise.resolve();
+      if (Date.now() - record.checkedAt < RECHECK_AFTER_MS) return Promise.resolve();
+      return recheck(record.email);
+    }
+
+    function recheck(email) {
+      return askServer(email).then(function (result) {
+        if (result.state === "member") saveMember(email);
+        else if (result.state === "no") clearMember();
+        else if (!isMember()) clearMember();
+        syncPromptAccess();
+        renderUsage();
+        return result;
+      });
+    }
+
     form.addEventListener("submit", function (event) {
       event.preventDefault();
-      var wrote = generateFromUser();
-      if (wrote && window.matchMedia("(max-width: 979px)").matches) {
-        output.scrollIntoView({ block: "start" });
-      }
+      withFreshMembership().then(function () {
+        var wrote = generateFromUser();
+        if (wrote && window.matchMedia("(max-width: 979px)").matches) {
+          output.scrollIntoView({ block: "start" });
+        }
+      });
     });
 
     form.addEventListener("input", onOptionsEdited);
@@ -481,7 +582,7 @@
         if (event.key === "Enter" && (event.ctrlKey || event.metaKey)) {
           event.preventDefault();
           if (typeof form.requestSubmit === "function") form.requestSubmit();
-          else generateFromUser();
+          else withFreshMembership().then(function () { generateFromUser(); });
         }
       });
     }
@@ -496,11 +597,13 @@
     document.querySelectorAll("[data-copy-target]").forEach(function (button) {
       button.addEventListener("click", function () {
         if (copyBusy) return;
+        withFreshMembership().then(function () {
+        if (copyBusy) return;
         var source = document.getElementById(button.getAttribute("data-copy-target"));
         var text = textFrom(source).trim();
         var isGenerator = button.id === "copy-prompt";
         if (!isPromptText(text)) {
-          if (text === LOCKED_TEXT || (isGenerator && usesLeft() === 0)) {
+          if (!isMember() && (text === LOCKED_TEXT || (isGenerator && usesLeft() === 0))) {
             markLocked(button);
             showBlocked(isGenerator);
             return;
@@ -511,13 +614,13 @@
           return;
         }
         var id = isGenerator ? promptIdFor(text) : "ex:" + button.getAttribute("data-copy-target");
-        if (!owns(id) && usesLeft() === 0) {
+        if (!owns(id) && !isMember() && usesLeft() === 0) {
           markLocked(button);
           showBlocked(isGenerator);
           return;
         }
         var chargedNow = false;
-        if (!owns(id)) {
+        if (!owns(id) && !isMember()) {
           var result = take(id);
           if (result === "blocked") {
             markLocked(button);
@@ -544,11 +647,70 @@
           announce(message);
           renderUsage();
         });
+        });
       });
+    });
+
+    var checkForm = document.getElementById("membership-check-form");
+    var emailInput = document.getElementById("membership-email");
+    var checkButton = checkForm ? checkForm.querySelector("button[type='submit']") : null;
+    var checkResult = document.getElementById("membership-result");
+
+    function showCheckResult(message, isError) {
+      if (!checkResult) return;
+      checkResult.hidden = false;
+      checkResult.textContent = message;
+      checkResult.classList.toggle("is-error", Boolean(isError));
+      checkResult.classList.toggle("is-ok", !isError);
+    }
+
+    if (checkForm) {
+      checkForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var email = emailInput ? emailInput.value.trim() : "";
+        if (!email) {
+          showCheckResult("Enter the email address from your Waffo payment.", true);
+          return;
+        }
+        if (!apiBase()) {
+          clearMember();
+          syncPromptAccess();
+          renderUsage();
+          showCheckResult("The membership check is not connected on this page yet, so this cannot confirm a payment or add uses.", true);
+          return;
+        }
+        if (checkButton) checkButton.disabled = true;
+        askServer(email).then(function (result) {
+          if (checkButton) checkButton.disabled = false;
+          if (result.state === "member") {
+            saveMember(email);
+            showCheckResult("Membership confirmed for this browser. You can keep generating and copying prompts.", false);
+          } else if (result.state === "no") {
+            var stored = readMemberRecord();
+            if (!stored || stored.email === email.toLowerCase()) clearMember();
+            showCheckResult("That email does not have a current membership for this generator.", true);
+          } else {
+            if (!isMember()) clearMember();
+            showCheckResult("The membership check could not be completed. No uses were added.", true);
+          }
+          syncPromptAccess();
+          renderUsage();
+        });
+      });
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState !== "visible") return;
+      var record = readMemberRecord();
+      if (!record || !apiBase()) return;
+      if (Date.now() - record.checkedAt < 60 * 60 * 1000) return;
+      recheck(record.email);
     });
 
     showPreviewOrLock();
     renderUsage();
+    var storedMember = readMemberRecord();
+    if (storedMember && apiBase()) recheck(storedMember.email);
   }
 
   if (document.readyState === "loading") {

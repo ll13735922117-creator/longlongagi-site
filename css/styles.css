@@ -661,7 +661,6 @@ legend,
   color: var(--muted);
 }
 
-.membership-pending,
 .example-gated {
   padding: 0.8rem 0.9rem;
   border-radius: 12px;
@@ -669,8 +668,35 @@ legend,
   color: #6d2a16;
 }
 
-.membership-pending {
-  margin: 0 0 0.85rem;
+.membership-form {
+  margin-top: 1rem;
+}
+
+.membership-email {
+  display: block;
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #d9d0c3;
+  border-radius: 12px;
+  background: white;
+  color: var(--ink);
+}
+
+.membership-form .btn {
+  margin-top: 0.75rem;
+}
+
+.membership-result {
+  margin: 0.85rem 0 0;
+}
+
+.membership-result.is-ok {
+  color: var(--good);
+}
+
+.membership-result.is-error {
+  color: #6d2a16;
 }
 
 a.btn-membership {
