@@ -583,6 +583,151 @@ legend,
   font-weight: 600;
 }
 
+.usage {
+  margin: 1rem 0 0;
+  padding: 0.85rem 1rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+.usage-count {
+  margin: 0;
+  font-weight: 600;
+}
+
+.usage-count.is-empty {
+  color: var(--copper);
+}
+
+.usage-rule {
+  margin: 0.25rem 0 0;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.usage-examples {
+  margin-top: 0.85rem;
+}
+
+.membership {
+  margin-top: 1.1rem;
+  padding: 1.15rem 1.2rem 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--copper);
+  border-radius: 18px;
+  box-shadow: var(--shadow);
+}
+
+.membership-kicker {
+  margin: 0 0 0.35rem;
+  color: var(--copper);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.membership h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1.55rem;
+  font-weight: 560;
+}
+
+.membership h3:focus {
+  outline: 2px solid var(--copper);
+  outline-offset: 3px;
+}
+
+.membership-price {
+  margin: 0 0 0.65rem;
+  font-family: var(--serif);
+  font-size: 2.15rem;
+  font-weight: 560;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.membership-price abbr {
+  text-decoration: none;
+}
+
+.membership-price span {
+  font-family: var(--sans);
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.example-gated {
+  padding: 0.8rem 0.9rem;
+  border-radius: 12px;
+  background: var(--warn-bg);
+  color: #6d2a16;
+}
+
+.membership-form {
+  margin-top: 1rem;
+}
+
+.membership-email {
+  display: block;
+  width: 100%;
+  min-height: 2.9rem;
+  padding: 0.55rem 0.8rem;
+  border: 1px solid #d9d0c3;
+  border-radius: 12px;
+  background: white;
+  color: var(--ink);
+}
+
+.membership-form .btn {
+  margin-top: 0.75rem;
+}
+
+.membership-result {
+  margin: 0.85rem 0 0;
+}
+
+.membership-result.is-ok {
+  color: var(--good);
+}
+
+.membership-result.is-error {
+  color: #6d2a16;
+}
+
+a.btn-membership {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: auto;
+  min-width: min(100%, 22rem);
+  text-align: center;
+  text-decoration: none;
+  color: var(--cream);
+  cursor: pointer;
+}
+
+a.btn-membership:hover {
+  color: var(--cream);
+  background: var(--forest-2);
+}
+
+.example-gated {
+  margin: 0.85rem 0 0;
+}
+
+.btn.is-locked {
+  opacity: 0.72;
+}
+
+.example.is-gated .example-prompt {
+  display: none;
+}
+
 @media (min-width: 800px) {
   .example-grid {
     grid-template-columns: 1fr 1fr;

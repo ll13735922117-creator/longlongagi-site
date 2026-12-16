@@ -28,11 +28,22 @@
     "isAccessibleForFree": true,
     "disambiguatingDescription": "Unofficial fan tool. Not affiliated with OpenAI.",
     "description": "Write an Astra 6.3 blender prompt for GPT-6.3 Astra. Choose a scene, style, and camera, then copy a Blender script brief. Unofficial. Does not run Blender.",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free uses",
+        "price": "0",
+        "priceCurrency": "USD",
+        "description": "Three free uses. A use is a newly generated prompt or the first copy of a ready-made example."
+      },
+      {
+        "@type": "Offer",
+        "name": "Monthly membership",
+        "price": "1",
+        "priceCurrency": "USD",
+        "description": "Monthly membership required after 3 free uses. 1 US dollar per month."
+      }
+    ]
   }
   </script>
   <script type="application/ld+json">
@@ -103,12 +114,17 @@
   <main>
     <div class="wrap">
       <noscript>
-        <p class="noscript">JavaScript is off, so Generate cannot run. The example prompts further down are still in the page, and you can select and copy them by hand.</p>
+        <p class="noscript">JavaScript is off, so Generate cannot run and the 3-use limit cannot be applied. The example prompts further down are still in the page, and you can select and copy them by hand.</p>
       </noscript>
 
       <section class="section" id="generator" aria-labelledby="generator-heading">
         <h2 id="generator-heading">Shape your GPT-6.3 Astra 3D prompt</h2>
-        <p class="intro">Choose a scene type, a visual style, a camera, and a level of detail. Add your own idea if you have one. Generate fills the prompt on this page. It does not contact a server, and it does not need an API key.</p>
+        <p class="intro">Choose a scene type, a visual style, a camera, and a level of detail. Add your own idea if you have one. Generate fills the prompt on this page. It does not contact a server, and it does not need an API key. The first 3 uses are free. After that, a monthly membership is $1 USD per month.</p>
+
+        <div class="usage" id="usage">
+          <p class="usage-count" id="free-uses" role="status" aria-live="polite">You have 3 free uses left.</p>
+          <p class="usage-rule">Generating a prompt you have not generated before uses one. The first copy of the prompt in the box uses one if Generate has not already counted it, and copying it again does not. The first copy of each example uses one, and copying that same example again does not.</p>
+        </div>
 
         <div class="studio">
           <form class="panel" id="prompt-form" aria-label="Scene options">
@@ -176,11 +192,27 @@
             <textarea class="prompt-output" id="prompt-output" spellcheck="false">Press Generate to write your prompt.</textarea>
           </section>
         </div>
+
+        <section class="membership" id="membership" hidden aria-labelledby="membership-heading">
+          <p class="membership-kicker">Required to continue</p>
+          <h3 id="membership-heading" tabindex="-1">Monthly membership</h3>
+          <p class="membership-price">$1 <abbr title="United States dollars">USD</abbr> <span>per month</span></p>
+          <p>You have used your 3 free uses. Monthly membership costs 1 US dollar per month. It is required to continue with a new prompt or a new example.</p>
+          <p>Paying opens the Waffo checkout for $1 per month. After you pay, come back and enter the email address from that payment.</p>
+          <a class="btn btn-primary btn-membership" id="membership-start" href="https://pancake.waffo.ai/store/limerence-5x3vmcer/product/PROD_57HlmvonAZFhBQqN8n7m4i?type=subscription&amp;currency=USD">Start monthly membership</a>
+          <form class="membership-form" id="membership-check-form">
+            <label class="field-label" for="membership-email">Email from your Waffo payment</label>
+            <input class="membership-email" id="membership-email" name="email" type="email" autocomplete="email" maxlength="254" required>
+            <button class="btn btn-ghost membership-check" type="submit">Check membership</button>
+            <p class="membership-result" id="membership-result" role="status" hidden></p>
+          </form>
+        </section>
       </section>
 
       <section class="section" id="examples" aria-labelledby="examples-heading">
         <h2 id="examples-heading">GPT-6.3 Astra Blender tutorial prompts</h2>
-        <p class="intro">Eight ready-made prompts for different scenes. Copy any one into GPT-6.3 Astra as it stands, or borrow its shape for your own idea. Each prompt was written for this page.</p>
+        <p class="intro">Eight ready-made prompts for different scenes. Copy any one into GPT-6.3 Astra as it stands, or borrow its shape for your own idea. Each prompt was written for this page. The first copy of an example counts as one free use.</p>
+        <p class="usage-count usage-examples" id="free-uses-examples">You have 3 free uses left.</p>
 
         <div class="example-grid">
           <article class="example">
@@ -434,6 +466,7 @@ What you must do
     </div>
   </footer>
 
+  <script src="js/membership-config.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>
