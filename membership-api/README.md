@@ -41,7 +41,7 @@ node server.js
 
 `POST /v1/membership` with `{ "email": "buyer@example.com" }` returns `{ "member": true }` or `{ "member": false }`. The JSON does not say whether that address exists at Waffo beyond that. Browser calls are accepted only from `https://longlongagi.xyz` and `https://www.longlongagi.xyz`.
 
-The homepage reads `window.ASTRA_MEMBERSHIP_API` in `js/membership-config.js`. Leave it empty until this server has a public URL. An empty value does not unlock the generator.
+The homepage sets `window.ASTRA_MEMBERSHIP_API` in `js/membership-config.js` to `https://longlongagi-membership-api.onrender.com`. If that value is empty, a check does not unlock the generator. A failed or unavailable check does not unlock anyone.
 
 ## What the check treats as a member
 
@@ -61,8 +61,8 @@ node --test
 
 The tests use a mocked Waffo response. They do not call Waffo and they do not make a payment.
 
-## Not deployed
+## Hosting
 
-Nothing in this folder is hosted yet. GitHub Pages will not execute it. Before real visitors can be checked, the server needs the two environment variables above and a host such as Render, and `js/membership-config.js` needs that host’s origin.
+GitHub Pages does not run this folder. The checker is hosted at `https://longlongagi-membership-api.onrender.com`. The page calls that origin. The private key and merchant id stay in that host’s environment, not in this repository.
 
 A saved unlock in the browser is only a convenience. It is re-checked when the page loads and again during a long visit. Clearing site data, editing local storage, or using another browser bypasses the page. This server cannot see those visits.

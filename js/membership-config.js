@@ -1,4 +1,3 @@
-/* Origin of membership-api, with no path and no trailing slash.
-   Leave this empty until that server is hosted. An empty value must
-   not unlock the generator. */
-window.ASTRA_MEMBERSHIP_API = "";
+/* Origin of the hosted membership checker, with no path and no trailing slash.
+   A failed or unavailable check must not unlock the generator. */
+window.ASTRA_MEMBERSHIP_API = "https://longlongagi-membership-api.onrender.com";
